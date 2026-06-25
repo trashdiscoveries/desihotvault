@@ -5,9 +5,9 @@ import { useState } from "react";
 
 export const Route = createFileRoute("/contact-us")({
   head: () => ({
-    title: "Contact Us — CineVault",
+    title: "Contact Us — DesiHotVault",
     meta: [
-      { name: "description", content: "Get in touch with CineVault for support and inquiries" },
+      { name: "description", content: "Get in touch with DesiHotVault for support and inquiries" },
     ],
   }),
   component: ContactUs,
@@ -16,7 +16,7 @@ export const Route = createFileRoute("/contact-us")({
 function ContactUs() {
   const [emailCopied, setEmailCopied] = useState(false);
   
-  const businessEmail = "legal@cinevault.to";
+  const businessEmail = "legal@desihotvault.to";
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(businessEmail);
@@ -29,7 +29,7 @@ function ContactUs() {
       <div className="min-h-screen bg-[#0b0f19] text-[#F1F5F9] py-12 px-4 md:px-8">
         <div className="max-w-5xl mx-auto">
           {/* Back Button */}
-          <a href="/" className="inline-flex items-center gap-2 text-[#06B6D4] hover:text-[#0891B2] mb-8 font-semibold">
+          <a href="/" className="inline-flex items-center gap-2 text-[#FF2D55] hover:text-[#B91C1C] mb-8 font-semibold">
             <ArrowLeft size={18} /> Back to Home
           </a>
 
@@ -74,21 +74,21 @@ function ContactUs() {
             {/* Right Column: Action Cards */}
             <div className="space-y-6">
               {/* Telegram Card */}
-              <div className="bg-[#0D1321] border border-[rgba(6,182,212,0.3)] rounded-xl p-8 hover:border-[#06B6D4] transition group">
+              <div className="bg-[#0D1321] border border-[rgba(255,45,85,0.3)] rounded-xl p-8 hover:border-[#FF2D55] transition group">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="p-3 bg-[rgba(6,182,212,0.1)] rounded-lg group-hover:bg-[rgba(6,182,212,0.2)] transition">
-                    <Send className="text-[#06B6D4]" size={28} />
+                  <div className="p-3 bg-[rgba(255,45,85,0.1)] rounded-lg group-hover:bg-[rgba(255,45,85,0.2)] transition">
+                    <Send className="text-[#FF2D55]" size={28} />
                   </div>
                   <h3 className="text-2xl font-bold">Official Telegram</h3>
                 </div>
                 <p className="text-[#94a3b8] mb-6">
-                  Join our community for instant support, announcements, and direct interaction with the CineVault team.
+                  Join our community for instant support, announcements, and direct interaction with the DesiHotVault team.
                 </p>
                 <a
-                  href="https://t.me/cinevaultmoviesdownload"
+                  href="https://t.me/desihotvault"
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 bg-[#06B6D4] hover:bg-[#0891B2] text-white px-6 py-3 rounded-lg font-semibold transition w-full justify-center"
+                  className="inline-flex items-center gap-2 bg-[#FF2D55] hover:bg-[#B91C1C] text-white px-6 py-3 rounded-lg font-semibold transition w-full justify-center"
                 >
                   <Send size={18} /> Join Telegram Channel
                 </a>
@@ -109,37 +109,37 @@ function ContactUs() {
                   href="https://whatsapp.com/channel/0029VbCs1JSK5cDCl6uOzP3L"
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 bg-[#10B981] hover:bg-[#059669] text-white px-6 py-3 rounded-lg font-semibold transition w-full justify-center"
+                  className="inline-flex items-center gap-2 bg-[#10B981] hover:bg-[#DC2626] text-white px-6 py-3 rounded-lg font-semibold transition w-full justify-center"
                 >
                   <Send size={18} /> Join WhatsApp Channel
                 </a>
               </div>
 
               {/* Email Card */}
-              <div className="bg-[#0D1321] border border-[rgba(6,182,212,0.3)] rounded-xl p-8 hover:border-[#06B6D4] transition group">
+              <div className="bg-[#0D1321] border border-[rgba(255,45,85,0.3)] rounded-xl p-8 hover:border-[#FF2D55] transition group">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="p-3 bg-[rgba(6,182,212,0.1)] rounded-lg group-hover:bg-[rgba(6,182,212,0.2)] transition">
-                    <Mail className="text-[#06B6D4]" size={28} />
+                  <div className="p-3 bg-[rgba(255,45,85,0.1)] rounded-lg group-hover:bg-[rgba(255,45,85,0.2)] transition">
+                    <Mail className="text-[#FF2D55]" size={28} />
                   </div>
                   <h3 className="text-2xl font-bold">Business Email</h3>
                 </div>
                 <p className="text-[#94a3b8] mb-4">
                   For formal inquiries, copyright notices, and partnership requests.
                 </p>
-                <div className="bg-[#111827] border border-[rgba(6,182,212,0.2)] rounded-lg p-4 flex items-center justify-between group/email">
+                <div className="bg-[#111827] border border-[rgba(255,45,85,0.2)] rounded-lg p-4 flex items-center justify-between group/email">
                   <div className="flex flex-col">
                     <span className="text-xs text-[#64748B]">Email Address</span>
-                    <span className="text-[#06B6D4] font-mono font-semibold">{businessEmail}</span>
+                    <span className="text-[#FF2D55] font-mono font-semibold">{businessEmail}</span>
                   </div>
                   <button
                     onClick={handleCopyEmail}
-                    className="p-2 hover:bg-[rgba(6,182,212,0.2)] rounded transition"
+                    className="p-2 hover:bg-[rgba(255,45,85,0.2)] rounded transition"
                     title="Copy email"
                   >
                     {emailCopied ? (
                       <Check className="text-green-500" size={20} />
                     ) : (
-                      <Copy className="text-[#06B6D4]" size={20} />
+                      <Copy className="text-[#FF2D55]" size={20} />
                     )}
                   </button>
                 </div>
@@ -154,20 +154,20 @@ function ContactUs() {
           <div className="mt-16">
             <h2 className="text-3xl font-bold mb-8">How We Can Help</h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="bg-[#0D1321] border border-[rgba(6,182,212,0.3)] rounded-xl p-6">
-                <h3 className="text-lg font-bold text-[#06B6D4] mb-3">General Support</h3>
+              <div className="bg-[#0D1321] border border-[rgba(255,45,85,0.3)] rounded-xl p-6">
+                <h3 className="text-lg font-bold text-[#FF2D55] mb-3">General Support</h3>
                 <p className="text-[#cbd5e1] text-sm">
                   Technical issues, bug reports, or feature requests? Contact us via Telegram for fastest response.
                 </p>
               </div>
-              <div className="bg-[#0D1321] border border-[rgba(6,182,212,0.3)] rounded-xl p-6">
-                <h3 className="text-lg font-bold text-[#06B6D4] mb-3">Copyright Issues</h3>
+              <div className="bg-[#0D1321] border border-[rgba(255,45,85,0.3)] rounded-xl p-6">
+                <h3 className="text-lg font-bold text-[#FF2D55] mb-3">Copyright Issues</h3>
                 <p className="text-[#cbd5e1] text-sm">
                   DMCA takedown notices and copyright inquiries must be sent to our legal email with proper documentation.
                 </p>
               </div>
-              <div className="bg-[#0D1321] border border-[rgba(6,182,212,0.3)] rounded-xl p-6">
-                <h3 className="text-lg font-bold text-[#06B6D4] mb-3">Partnerships</h3>
+              <div className="bg-[#0D1321] border border-[rgba(255,45,85,0.3)] rounded-xl p-6">
+                <h3 className="text-lg font-bold text-[#FF2D55] mb-3">Partnerships</h3>
                 <p className="text-[#cbd5e1] text-sm">
                   Interested in collaborating? Reach out via email to discuss potential business opportunities.
                 </p>
@@ -179,8 +179,8 @@ function ContactUs() {
           <div className="mt-16">
             <h2 className="text-3xl font-bold mb-8">Frequently Asked Questions</h2>
             <div className="space-y-4">
-              <details className="bg-[#0D1321] border border-[rgba(6,182,212,0.3)] rounded-lg p-6 cursor-pointer group">
-                <summary className="font-bold text-[#06B6D4] flex items-center justify-between">
+              <details className="bg-[#0D1321] border border-[rgba(255,45,85,0.3)] rounded-lg p-6 cursor-pointer group">
+                <summary className="font-bold text-[#FF2D55] flex items-center justify-between">
                   How do I report a copyright issue?
                   <span className="group-open:rotate-180 transition">▼</span>
                 </summary>
@@ -188,17 +188,17 @@ function ContactUs() {
                   Send a detailed DMCA notice to our legal email with the movie title/ID, copyright holder details, and authorization proof. We respond within 24-48 hours.
                 </p>
               </details>
-              <details className="bg-[#0D1321] border border-[rgba(6,182,212,0.3)] rounded-lg p-6 cursor-pointer group">
-                <summary className="font-bold text-[#06B6D4] flex items-center justify-between">
-                  Is CineVault a legal platform?
+              <details className="bg-[#0D1321] border border-[rgba(255,45,85,0.3)] rounded-lg p-6 cursor-pointer group">
+                <summary className="font-bold text-[#FF2D55] flex items-center justify-between">
+                  Is DesiHotVault a legal platform?
                   <span className="group-open:rotate-180 transition">▼</span>
                 </summary>
                 <p className="text-[#cbd5e1] mt-4 text-sm">
-                  CineVault is a metadata indexing platform. We do not host media files on our servers. Third-party content availability depends on your jurisdiction and local laws. We recommend using a VPN and reviewing applicable copyright laws.
+                  DesiHotVault is a metadata indexing platform. We do not host media files on our servers. Third-party content availability depends on your jurisdiction and local laws. We recommend using a VPN and reviewing applicable copyright laws.
                 </p>
               </details>
-              <details className="bg-[#0D1321] border border-[rgba(6,182,212,0.3)] rounded-lg p-6 cursor-pointer group">
-                <summary className="font-bold text-[#06B6D4] flex items-center justify-between">
+              <details className="bg-[#0D1321] border border-[rgba(255,45,85,0.3)] rounded-lg p-6 cursor-pointer group">
+                <summary className="font-bold text-[#FF2D55] flex items-center justify-between">
                   Can I suggest a feature?
                   <span className="group-open:rotate-180 transition">▼</span>
                 </summary>
@@ -206,8 +206,8 @@ function ContactUs() {
                   Absolutely! Join our Telegram channel and share your ideas. We actively listen to community feedback and implement popular feature requests regularly.
                 </p>
               </details>
-              <details className="bg-[#0D1321] border border-[rgba(6,182,212,0.3)] rounded-lg p-6 cursor-pointer group">
-                <summary className="font-bold text-[#06B6D4] flex items-center justify-between">
+              <details className="bg-[#0D1321] border border-[rgba(255,45,85,0.3)] rounded-lg p-6 cursor-pointer group">
+                <summary className="font-bold text-[#FF2D55] flex items-center justify-between">
                   What's your response time for inquiries?
                   <span className="group-open:rotate-180 transition">▼</span>
                 </summary>
@@ -219,8 +219,8 @@ function ContactUs() {
           </div>
 
           {/* Footer */}
-          <div className="mt-16 pt-8 border-t border-[rgba(6,182,212,0.2)] text-center text-[#64748B] text-sm">
-            <p>© 2026 CineVault. All inquiries are handled confidentially and professionally.</p>
+          <div className="mt-16 pt-8 border-t border-[rgba(255,45,85,0.2)] text-center text-[#64748B] text-sm">
+            <p>© 2026 DesiHotVault. All inquiries are handled confidentially and professionally.</p>
           </div>
         </div>
       </div>

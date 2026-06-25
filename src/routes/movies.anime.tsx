@@ -7,9 +7,9 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 
 export const Route = createFileRoute("/movies/anime")({
   head: () => ({
-    title: "Anime — CineVault",
+    title: "Anime — DesiHotVault",
     meta: [
-      { name: "description", content: "Browse anime from CineVault" },
+      { name: "description", content: "Browse anime from DesiHotVault" },
     ],
   }),
   validateSearch: (search: Record<string, any>) => ({

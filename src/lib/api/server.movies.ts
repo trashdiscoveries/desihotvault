@@ -24,7 +24,7 @@ export const fetchMoviesPaginated = createServerFn({ method: "POST" })
       const limit = data.limit || 20;
       const offset = (page - 1) * limit;
 
-      let query = adminClient.from("movies").select("*", { count: "exact" });
+      let query = adminClient.from("adult_series").select("*", { count: "exact" });
 
       if (mode === "trending") {
         query = query.eq("is_trending", true);
@@ -32,25 +32,27 @@ export const fetchMoviesPaginated = createServerFn({ method: "POST" })
         query = query.eq("is_featured", true);
       }
 
-      // Apply filter categories (quality / platform / category / type)
+      // Apply filter categories (quality / platform / type)
       if (filter.toLowerCase() === "4k" || filter.includes("4K")) {
         query = query.ilike("quality", "4k");
       } else if (filter === "FHD") {
         query = query.eq("quality", "FHD");
-      } else if (filter === "Netflix") {
-        query = query.eq("platform", "Netflix");
-      } else if (filter === "Bollywood") {
-        query = query.eq("category", "Bollywood");
-      } else if (filter === "Hollywood") {
-        query = query.eq("category", "Hollywood");
-      } else if (filter === "South") {
-        query = query.eq("category", "South Indian");
-      } else if (filter === "Korean") {
-        query = query.eq("category", "Korean");
-      } else if (filter === "Bengali") {
-        query = query.eq("category", "Bengali");
-      } else if (filter === "Anime") {
-        query = query.eq("category", "Anime");
+      } else if (filter === "Ullu") {
+        query = query.eq("platform", "Ullu");
+      } else if (filter === "Kooku") {
+        query = query.eq("platform", "Kooku");
+      } else if (filter === "Voovi") {
+        query = query.eq("platform", "Voovi");
+      } else if (filter === "Primeplay") {
+        query = query.eq("platform", "Primeplay");
+      } else if (filter === "Neonx") {
+        query = query.eq("platform", "Neonx");
+      } else if (filter === "Hunters") {
+        query = query.eq("platform", "Hunters");
+      } else if (filter === "Rabbit Movies") {
+        query = query.eq("platform", "Rabbit Movies");
+      } else if (filter === "PrimeShots") {
+        query = query.eq("platform", "PrimeShots");
       } else if (filter === "Series") {
         query = query.eq("type", "series");
       }
@@ -108,18 +110,19 @@ export const getFilterCounts = createServerFn({ method: "POST" })
   .validator(z.object({}))
   .handler(async () => {
     try {
-      const [allRes, k4Res, fhdRes, netflixRes, bollywoodRes, hollywoodRes, southRes, koreanRes, bengaliRes, animeRes, seriesRes] = await Promise.all([
-        adminClient.from("movies").select("*", { count: "exact", head: true }),
-        adminClient.from("movies").select("*", { count: "exact", head: true }).ilike("quality", "4k"),
-        adminClient.from("movies").select("*", { count: "exact", head: true }).eq("quality", "FHD"),
-        adminClient.from("movies").select("*", { count: "exact", head: true }).eq("platform", "Netflix"),
-        adminClient.from("movies").select("*", { count: "exact", head: true }).eq("category", "Bollywood"),
-        adminClient.from("movies").select("*", { count: "exact", head: true }).eq("category", "Hollywood"),
-        adminClient.from("movies").select("*", { count: "exact", head: true }).eq("category", "South Indian"),
-        adminClient.from("movies").select("*", { count: "exact", head: true }).eq("category", "Korean"),
-        adminClient.from("movies").select("*", { count: "exact", head: true }).eq("category", "Bengali"),
-        adminClient.from("movies").select("*", { count: "exact", head: true }).eq("category", "Anime"),
-        adminClient.from("movies").select("*", { count: "exact", head: true }).eq("type", "series"),
+      const [allRes, k4Res, fhdRes, ulluRes, kookuRes, vooviRes, primeplayRes, neonxRes, huntersRes, rabbitMoviesRes, primeShotsRes, seriesRes] = await Promise.all([
+        adminClient.from("adult_series").select("*", { count: "exact", head: true }),
+        adminClient.from("adult_series").select("*", { count: "exact", head: true }).ilike("quality", "4k"),
+        adminClient.from("adult_series").select("*", { count: "exact", head: true }).eq("quality", "FHD"),
+        adminClient.from("adult_series").select("*", { count: "exact", head: true }).eq("platform", "Ullu"),
+        adminClient.from("adult_series").select("*", { count: "exact", head: true }).eq("platform", "Kooku"),
+        adminClient.from("adult_series").select("*", { count: "exact", head: true }).eq("platform", "Voovi"),
+        adminClient.from("adult_series").select("*", { count: "exact", head: true }).eq("platform", "Primeplay"),
+        adminClient.from("adult_series").select("*", { count: "exact", head: true }).eq("platform", "Neonx"),
+        adminClient.from("adult_series").select("*", { count: "exact", head: true }).eq("platform", "Hunters"),
+        adminClient.from("adult_series").select("*", { count: "exact", head: true }).eq("platform", "Rabbit Movies"),
+        adminClient.from("adult_series").select("*", { count: "exact", head: true }).eq("platform", "PrimeShots"),
+        adminClient.from("adult_series").select("*", { count: "exact", head: true }).eq("type", "series"),
       ]);
 
       return {
@@ -127,13 +130,14 @@ export const getFilterCounts = createServerFn({ method: "POST" })
         "4k": k4Res.count || 0,
         k4: k4Res.count || 0,
         fhd: fhdRes.count || 0,
-        netflix: netflixRes.count || 0,
-        bollywood: bollywoodRes.count || 0,
-        hollywood: hollywoodRes.count || 0,
-        south: southRes.count || 0,
-        korean: koreanRes.count || 0,
-        bengali: bengaliRes.count || 0,
-        anime: animeRes.count || 0,
+        ullu: ulluRes.count || 0,
+        kooku: kookuRes.count || 0,
+        voovi: vooviRes.count || 0,
+        primeplay: primeplayRes.count || 0,
+        neonx: neonxRes.count || 0,
+        hunters: huntersRes.count || 0,
+        "rabbit movies": rabbitMoviesRes.count || 0,
+        primeshots: primeShotsRes.count || 0,
         series: seriesRes.count || 0,
       };
     } catch (err) {
@@ -143,25 +147,18 @@ export const getFilterCounts = createServerFn({ method: "POST" })
         "4k": 0,
         k4: 0,
         fhd: 0,
-        netflix: 0,
-        bollywood: 0,
-        hollywood: 0,
-        south: 0,
-        korean: 0,
-        bengali: 0,
-        anime: 0,
+        ullu: 0,
+        kooku: 0,
+        voovi: 0,
+        primeplay: 0,
+        neonx: 0,
+        hunters: 0,
+        "rabbit movies": 0,
+        primeshots: 0,
         series: 0,
       };
     }
   });
-
-// Legacy fetchMovies for backwards compatibility
-const fetchMoviesInput = z.object({
-  mode: z.enum(["all", "trending", "featured", "search"]).optional(),
-  q: z.string().nullable().optional(),
-  limit: z.number().int().positive().optional(),
-  offset: z.number().int().nonnegative().optional(),
-});
 
 export const fetchMovies = createServerFn({ method: "POST" })
   .validator(fetchMoviesInput)
@@ -178,7 +175,7 @@ export const fetchMovies = createServerFn({ method: "POST" })
         while (remainingLimit > 0) {
           const batchSize = Math.min(remainingLimit, 1000);
           const { data: batchRows, count: exactCount } = await adminClient
-            .from("movies")
+            .from("adult_series")
             .select("*", { count: "exact" })
             .eq("is_trending", true)
             .order("created_at", { ascending: false })
@@ -200,7 +197,7 @@ export const fetchMovies = createServerFn({ method: "POST" })
         while (remainingLimit > 0) {
           const batchSize = Math.min(remainingLimit, 1000);
           const { data: batchRows, count: exactCount } = await adminClient
-            .from("movies")
+            .from("adult_series")
             .select("*", { count: "exact" })
             .eq("is_featured", true)
             .order("created_at", { ascending: false })
@@ -223,7 +220,7 @@ export const fetchMovies = createServerFn({ method: "POST" })
         while (remainingLimit > 0) {
           const batchSize = Math.min(remainingLimit, 1000);
           const { data: batchRows, count: exactCount } = await adminClient
-            .from("movies")
+            .from("adult_series")
             .select("*", { count: "exact" })
             .ilike("title", `%${q}%`)
             .order("created_at", { ascending: false })
@@ -245,7 +242,7 @@ export const fetchMovies = createServerFn({ method: "POST" })
       while (remainingLimit > 0) {
         const batchSize = Math.min(remainingLimit, 1000);
         const { data: batchRows, count: exactCount } = await adminClient
-          .from("movies")
+          .from("adult_series")
           .select("*", { count: "exact" })
           .order("created_at", { ascending: false })
           .range(currentOffset, currentOffset + batchSize - 1);
@@ -267,7 +264,7 @@ export const fetchMovieById = createServerFn({ method: "POST" })
   .validator(z.object({ id: z.string().min(1) }))
   .handler(async ({ data }) => {
     try {
-      const { data: row } = await adminClient.from("movies").select("*").eq("id", data.id).maybeSingle();
+      const { data: row } = await adminClient.from("adult_series").select("*").eq("id", data.id).maybeSingle();
       return { movie: row || null };
     } catch (err) {
       console.error("fetchMovieById error", err);
@@ -282,7 +279,7 @@ export const fetchFeaturedOrLatest = createServerFn({ method: "POST" })
     try {
       // First try featured
       const { data: featured } = await adminClient
-        .from("movies")
+        .from("adult_series")
         .select("*")
         .eq("is_featured", true)
         .order("created_at", { ascending: false })
@@ -294,7 +291,7 @@ export const fetchFeaturedOrLatest = createServerFn({ method: "POST" })
       
       // Fallback to latest
       const { data: latest } = await adminClient
-        .from("movies")
+        .from("adult_series")
         .select("*")
         .order("created_at", { ascending: false })
         .limit(limit);
@@ -313,7 +310,7 @@ export const fetchTrendingOrTopRated = createServerFn({ method: "POST" })
     try {
       // First try trending
       const { data: trending } = await adminClient
-        .from("movies")
+        .from("adult_series")
         .select("*")
         .eq("is_trending", true)
         .order("created_at", { ascending: false })
@@ -325,7 +322,7 @@ export const fetchTrendingOrTopRated = createServerFn({ method: "POST" })
       
       // Fallback to top-rated by IMDb
       const { data: topRated } = await adminClient
-        .from("movies")
+        .from("adult_series")
         .select("*")
         .not("imdb_rating", "is", null)
         .order("imdb_rating", { ascending: false })

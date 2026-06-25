@@ -7,9 +7,9 @@ import { ChevronLeft, ChevronRight, Search as SearchIcon, ArrowUpDown } from "lu
 
 export const Route = createFileRoute("/movies")({
   head: () => ({
-    title: "All Movies — CineVault",
+    title: "All Movies — DesiHotVault",
     meta: [
-      { name: "description", content: "Browse all movies from CineVault" },
+      { name: "description", content: "Browse all movies from DesiHotVault" },
     ],
   }),
   validateSearch: (search: Record<string, any>) => ({
@@ -24,15 +24,14 @@ export const Route = createFileRoute("/movies")({
 const MOVIES_PER_PAGE = 20;
 const FILTER_TABS = [
   { label: "All", value: "all" },
-  { label: "4K", value: "4K" },
-  { label: "FHD", value: "FHD" },
-  { label: "Netflix", value: "Netflix" },
-  { label: "Bollywood", value: "Bollywood" },
-  { label: "Hollywood", value: "Hollywood" },
-  { label: "South Indian", value: "South" },
-  { label: "Korean", value: "Korean" },
-  { label: "Bengali", value: "Bengali" },
-  { label: "Anime", value: "Anime" },
+  { label: "Ullu", value: "Ullu" },
+  { label: "Kooku", value: "Kooku" },
+  { label: "Voovi", value: "Voovi" },
+  { label: "Primeplay", value: "Primeplay" },
+  { label: "Neonx", value: "Neonx" },
+  { label: "Hunters", value: "Hunters" },
+  { label: "Rabbit Movies", value: "Rabbit Movies" },
+  { label: "PrimeShots", value: "PrimeShots" },
   { label: "Web Series", value: "Series" },
 ];
 
@@ -145,13 +144,13 @@ function MoviesBrowser() {
         {/* Search Bar */}
         <div className="mb-6 flex gap-2">
           <div className="flex-1 relative">
-            <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 text-[#06B6D4]" size={18} />
+            <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 text-[#FF2D55]" size={18} />
             <input
               type="text"
               placeholder="Search movies..."
               value={searchInput}
               onChange={(e) => handleSearch(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-[#111827] border border-[rgba(14,165,233,0.2)] text-[#F1F5F9] placeholder-[#64748B] focus:border-[#06B6D4] focus:outline-none"
+              className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-[#111827] border border-[rgba(255,45,85,0.2)] text-[#F1F5F9] placeholder-[#64748B] focus:border-[#FF2D55] focus:outline-none"
             />
           </div>
           {/* Sort Dropdown */}
@@ -164,7 +163,7 @@ function MoviesBrowser() {
                 search: { page: 1, filter, search, sort: e.target.value },
               });
             }}
-            className="px-3 py-2.5 rounded-lg bg-[#111827] border border-[rgba(14,165,233,0.2)] text-[#F1F5F9] focus:border-[#06B6D4] focus:outline-none flex items-center gap-2"
+            className="px-3 py-2.5 rounded-lg bg-[#111827] border border-[rgba(255,45,85,0.2)] text-[#F1F5F9] focus:border-[#FF2D55] focus:outline-none flex items-center gap-2"
           >
             {SORT_OPTIONS.map((opt) => (
               <option key={opt.value} value={opt.value}>
@@ -191,8 +190,8 @@ function MoviesBrowser() {
                   }
                   className={`shrink-0 px-4 py-2 rounded-full text-sm font-medium transition whitespace-nowrap ${
                     isActive
-                      ? "bg-[#06B6D4] text-white"
-                      : "bg-[#111827] text-[#64748B] border border-[rgba(14,165,233,0.2)] hover:text-[#F1F5F9]"
+                      ? "bg-[#FF2D55] text-white"
+                      : "bg-[#111827] text-[#64748B] border border-[rgba(255,45,85,0.2)] hover:text-[#F1F5F9]"
                   }`}
                 >
                   {tab.label} <span className="text-xs opacity-75">({count})</span>
@@ -222,7 +221,7 @@ function MoviesBrowser() {
                 className={`p-2 rounded ${
                   page === 1
                     ? "bg-[#111827] text-[#64748B] cursor-not-allowed"
-                    : "bg-[#111827] text-[#F1F5F9] hover:border-[#06B6D4] border border-[rgba(14,165,233,0.2)]"
+                    : "bg-[#111827] text-[#F1F5F9] hover:border-[#FF2D55] border border-[rgba(255,45,85,0.2)]"
                 }`}
               >
                 <ChevronLeft size={18} />
@@ -245,8 +244,8 @@ function MoviesBrowser() {
                     onClick={() => navigate({ to: "/movies", search: { page: pageNum, filter, search, sort: sortBy } })}
                     className={`w-10 h-10 rounded text-sm font-medium transition ${
                       isActive
-                        ? "bg-[#06B6D4] text-white"
-                        : "bg-[#111827] text-[#F1F5F9] border border-[rgba(14,165,233,0.2)] hover:border-[#06B6D4]"
+                        ? "bg-[#FF2D55] text-white"
+                        : "bg-[#111827] text-[#F1F5F9] border border-[rgba(255,45,85,0.2)] hover:border-[#FF2D55]"
                     }`}
                   >
                     {pageNum}
@@ -261,7 +260,7 @@ function MoviesBrowser() {
                 className={`p-2 rounded ${
                   page === totalPages
                     ? "bg-[#111827] text-[#64748B] cursor-not-allowed"
-                    : "bg-[#111827] text-[#F1F5F9] hover:border-[#06B6D4] border border-[rgba(14,165,233,0.2)]"
+                    : "bg-[#111827] text-[#F1F5F9] hover:border-[#FF2D55] border border-[rgba(255,45,85,0.2)]"
                 }`}
               >
                 <ChevronRight size={18} />

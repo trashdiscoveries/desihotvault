@@ -60,25 +60,25 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   ] as const;
 
   return (
-    <div className="min-h-screen bg-[#080C14] text-[#F1F5F9]">
+    <div className="min-h-screen" style={{ backgroundColor: 'var(--background)', color: 'var(--foreground)' }}>
       {/* Mobile header */}
-      <header className="w-full md:hidden flex items-center justify-between px-4 py-3 bg-[#0D1321] border-b border-[rgba(14,165,233,0.08)]">
-        <button aria-label="Open menu" onClick={() => setSidebarOpen(true)} className="p-2 rounded bg-transparent text-[#06B6D4]">
+      <header className="w-full md:hidden flex items-center justify-between px-4 py-3 border-b" style={{ background: 'var(--card)', borderColor: 'var(--border)' }}>
+        <button aria-label="Open menu" onClick={() => setSidebarOpen(true)} className="p-2 rounded bg-transparent" style={{ color: 'var(--accent)' }}>
           ☰
         </button>
         <Link to="/" className="font-extrabold text-lg">
-          <span className="text-white">Cine</span><span className="text-[#06B6D4]">Vault</span>
-          <span className="ml-2 text-[10px] uppercase tracking-wider text-[#64748B]">admin</span>
+          <span style={{ color: 'var(--foreground)' }}>Cine</span><span style={{ color: 'var(--accent)' }}>Vault</span>
+          <span className="ml-2 text-[10px] uppercase tracking-wider" style={{ color: 'var(--muted-foreground)' }}>admin</span>
         </Link>
         <div className="w-8" />
       </header>
 
       <div className="flex flex-col md:flex-row min-h-[calc(100vh-52px)]">
         {/* Desktop sidebar */}
-        <aside className="w-60 shrink-0 bg-[#0D1321] border-r border-[rgba(14,165,233,0.2)] p-5 hidden md:flex flex-col">
+        <aside className="w-60 shrink-0 p-5 hidden md:flex flex-col" style={{ background: 'var(--card)', borderRight: '1px solid var(--border)' }}>
           <Link to="/" className="font-extrabold text-lg mb-8">
-            <span className="text-white">Cine</span><span className="text-[#06B6D4]">Vault</span>
-            <span className="ml-2 text-[10px] uppercase tracking-wider text-[#64748B]">admin</span>
+            <span style={{ color: 'var(--foreground)' }}>Cine</span><span style={{ color: 'var(--accent)' }}>Vault</span>
+            <span className="ml-2 text-[10px] uppercase tracking-wider" style={{ color: 'var(--muted-foreground)' }}>admin</span>
           </Link>
           <nav className="space-y-1 text-sm flex-1">
             {items.map((it) => {
@@ -86,7 +86,8 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
               const Icon = it.icon;
               return (
                 <Link key={it.to} to={it.to}
-                  className={`flex items-center gap-2 px-3 py-2 rounded transition ${active ? "bg-[#06B6D4] text-white" : "text-[#F1F5F9] hover:bg-[rgba(14,165,233,0.1)]"}`}>
+                  className={`flex items-center gap-2 px-3 py-2 rounded transition`}
+                  style={ active ? { background: 'var(--accent)', color: 'var(--primary-foreground)' } : { color: 'var(--foreground)' }}>
                   <Icon size={16} /> {it.label}
                 </Link>
               );
@@ -95,7 +96,8 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           <div className="space-y-3">
             <button
               onClick={async () => { await signOutAdmin(); nav({ to: "/admin" }); }}
-              className="flex items-center gap-2 text-sm text-[#64748B] hover:text-[#F1F5F9] mt-4"
+              className="flex items-center gap-2 text-sm mt-4"
+              style={{ color: 'var(--muted-foreground)' }}
             ><LogOut size={14} /> Logout</button>
             <div className="mt-4">
               <PwaInstallButton label="Install Admin App" />
@@ -121,11 +123,11 @@ function MobileSidebar({ open, onClose, items, path }: { open: boolean; onClose:
   return (
     <div className={`fixed inset-0 z-50 md:hidden transition-transform ${open ? 'pointer-events-auto' : 'pointer-events-none'}`}>
       <div onClick={onClose} className={`absolute inset-0 bg-black/40 ${open ? 'opacity-100' : 'opacity-0'} transition-opacity`} />
-      <div className={`absolute left-0 top-0 bottom-0 w-64 bg-[#0D1321] border-r border-[rgba(14,165,233,0.2)] p-5 transform ${open ? 'translate-x-0' : '-translate-x-full'} transition-transform`}>
+      <div className={`absolute left-0 top-0 bottom-0 w-64 p-5 transform ${open ? 'translate-x-0' : '-translate-x-full'} transition-transform`} style={{ background: 'var(--card)', borderRight: '1px solid var(--border)' }}>
         <div className="flex items-center justify-between mb-6">
           <Link to="/" className="font-extrabold text-lg">
-            <span className="text-white">Cine</span><span className="text-[#06B6D4]">Vault</span>
-            <span className="ml-2 text-[10px] uppercase tracking-wider text-[#64748B]">admin</span>
+            <span style={{ color: 'var(--foreground)' }}>Cine</span><span style={{ color: 'var(--accent)' }}>Vault</span>
+            <span className="ml-2 text-[10px] uppercase tracking-wider" style={{ color: 'var(--muted-foreground)' }}>admin</span>
           </Link>
           <button onClick={onClose} className="text-[#64748B]">✕</button>
         </div>
@@ -135,7 +137,8 @@ function MobileSidebar({ open, onClose, items, path }: { open: boolean; onClose:
             const Icon = it.icon;
             return (
               <Link key={it.to} to={it.to} onClick={onClose}
-                className={`flex items-center gap-2 px-3 py-2 rounded transition ${active ? "bg-[#06B6D4] text-white" : "text-[#F1F5F9] hover:bg-[rgba(14,165,233,0.1)]"}`}>
+                className={`flex items-center gap-2 px-3 py-2 rounded transition`}
+                style={ active ? { background: 'var(--accent)', color: 'var(--primary-foreground)' } : { color: 'var(--foreground)' }}>
                 <Icon size={16} /> {it.label}
               </Link>
             );

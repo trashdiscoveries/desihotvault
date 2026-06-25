@@ -104,12 +104,12 @@ export const FEATURED_FALLBACK: Partial<Movie>[] = [
 
 export function qualityColor(q?: string | null) {
   switch ((q || "").toUpperCase()) {
-    case "4K": return "#0EA5E9";
-    case "FHD": return "#059669";
-    case "HD": return "#2563EB";
+    case "4K": return "#FF2D55";
+    case "FHD": return "#DC2626";
+    case "HD": return "#B91C1C";
     case "CAM": return "#DC2626";
-    case "BLURAY": return "#0891B2";
-    case "WEB-DL": return "#0EA5E9";
-    default: return "#0EA5E9";
+    case "BLURAY": return "#FB7185";
+    case "WEB-DL": return "#F43F5E";
+    default: return "#F43F5E";
   }
 }

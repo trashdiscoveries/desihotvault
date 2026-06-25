@@ -7,7 +7,7 @@ const client = createClient(
 
 async function main() {
   const { data: movies, error } = await client
-    .from("movies")
+    .from("adult_series")
     .select("id, title, year, imdb_rating, created_at")
     .order("created_at", { ascending: false });
 

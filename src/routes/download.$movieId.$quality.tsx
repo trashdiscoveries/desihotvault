@@ -59,7 +59,7 @@ function DownloadPage() {
       case "1080P":
         return "bg-green-600";
       case "4K":
-        return "bg-cyan-500";
+        return "bg-rose-500";
       default:
         return "bg-gray-600";
     }
@@ -93,7 +93,7 @@ function DownloadPage() {
       <SiteShell>
         <div className="min-h-screen flex items-center justify-center">
           <div className="text-center">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-cyan-500 mx-auto mb-4"></div>
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-rose-500 mx-auto mb-4"></div>
             <p className="text-[#64748B]">Loading movie details...</p>
           </div>
         </div>
@@ -109,7 +109,7 @@ function DownloadPage() {
             <AlertCircle size={48} className="text-red-500 mx-auto mb-4" />
             <h1 className="text-2xl font-bold text-[#F1F5F9] mb-2">Movie Not Found</h1>
             <p className="text-[#64748B] mb-6">The movie you're looking for doesn't exist.</p>
-            <Link to="/" search={{}} className="inline-flex items-center gap-2 px-6 py-2 bg-cyan-500 hover:bg-cyan-600 text-white rounded-lg font-semibold transition">
+            <Link to="/" search={{}} className="inline-flex items-center gap-2 px-6 py-2 bg-rose-500 hover:bg-rose-600 text-white rounded-lg font-semibold transition">
               ← Back to Home
             </Link>
           </div>
@@ -126,7 +126,7 @@ function DownloadPage() {
         <div className="max-w-4xl mx-auto px-4 md:px-8">
           {/* BACK NAVIGATION */}
           <div className="mb-8">
-            <Link to="/movie/$id" params={{ id: movieId }} className="text-cyan-400 hover:text-cyan-300 text-sm font-semibold transition">
+            <Link to="/movie/$id" params={{ id: movieId }} className="text-rose-300 hover:text-rose-200 text-sm font-semibold transition">
               ← Back to movie
             </Link>
           </div>
@@ -139,7 +139,7 @@ function DownloadPage() {
                 <img
                   src={movie.thumbnail || titlePosterDataUrl(movie.title)}
                   alt={cleanTitle(movie.title)}
-                  className="w-full h-auto rounded-lg border border-cyan-500/30 object-cover aspect-[2/3]"
+                  className="w-full h-auto rounded-lg border border-rose-500/30 object-cover aspect-[2/3]"
                 />
               </div>
 
@@ -173,15 +173,15 @@ function DownloadPage() {
           </div>
 
           {/* FILE INFORMATION CARD */}
-          <div className="mb-10 p-6 rounded-lg border border-cyan-500 bg-[#131926]" style={{ boxShadow: "0 0 20px rgba(6, 182, 212, 0.1)" }}>
-            <h2 className="text-lg font-bold text-cyan-400 mb-6 flex items-center gap-2">
+          <div className="mb-10 p-6 rounded-lg border border-rose-500 bg-[#131926]" style={{ boxShadow: "0 0 20px rgba(255, 45, 85, 0.1)" }}>
+            <h2 className="text-lg font-bold text-rose-300 mb-6 flex items-center gap-2">
               <span className="text-xl">◆</span> FILE INFORMATION
             </h2>
 
             {/* Table Rows */}
             <div className="space-y-4">
               {/* Filename Row */}
-              <div className="flex justify-between items-start py-3 border-b border-cyan-500/20">
+              <div className="flex justify-between items-start py-3 border-b border-rose-500/20">
                 <span className="text-[#64748B] font-medium">Filename</span>
                 <span className="text-[#F1F5F9] font-bold text-right break-all max-w-xs md:max-w-md">
                   {sanitizeFilename(movie.title)}.{quality}.WEB-DL.mkv
@@ -189,19 +189,19 @@ function DownloadPage() {
               </div>
 
               {/* Quality Row */}
-              <div className="flex justify-between items-center py-3 border-b border-cyan-500/20">
+              <div className="flex justify-between items-center py-3 border-b border-rose-500/20">
                 <span className="text-[#64748B] font-medium">Quality</span>
                 <span className="text-[#F1F5F9] font-bold">{quality.toUpperCase()}</span>
               </div>
 
               {/* Format Row */}
-              <div className="flex justify-between items-center py-3 border-b border-cyan-500/20">
+              <div className="flex justify-between items-center py-3 border-b border-rose-500/20">
                 <span className="text-[#64748B] font-medium">Format</span>
                 <span className="text-[#F1F5F9] font-bold">MKV</span>
               </div>
 
               {/* Language Row */}
-              <div className="flex justify-between items-center py-3 border-b border-cyan-500/20">
+              <div className="flex justify-between items-center py-3 border-b border-rose-500/20">
                 <span className="text-[#64748B] font-medium">Language</span>
                 <span className="text-[#F1F5F9] font-bold">{movie.language || "Not specified"}</span>
               </div>
@@ -227,7 +227,7 @@ function DownloadPage() {
                 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100
                 ${
                   downloadLink
-                    ? "bg-gradient-to-r from-cyan-500 to-cyan-400 hover:from-cyan-600 hover:to-cyan-500 shadow-lg"
+                    ? "bg-gradient-to-r from-rose-500 to-rose-400 hover:from-rose-600 hover:to-rose-500 shadow-lg"
                     : "bg-gray-600 cursor-not-allowed"
                 }
               `}

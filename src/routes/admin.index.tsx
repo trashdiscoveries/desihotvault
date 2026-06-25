@@ -86,25 +86,25 @@ function Login() {
     <div className="min-h-screen flex items-center justify-center bg-[#080C14] px-4">
       <form
         onSubmit={handleSubmit}
-        className="w-full max-w-sm bg-[#0D1321] border border-[rgba(14,165,233,0.3)] rounded-xl p-7"
+        className="w-full max-w-sm bg-[#0D1321] border border-[rgba(255,45,85,0.3)] rounded-xl p-7"
       >
-        <div className="flex items-center justify-center w-12 h-12 rounded-full bg-[#06B6D4]/15 mx-auto mb-4">
-          <Lock className="text-[#06B6D4]" />
+        <div className="flex items-center justify-center w-12 h-12 rounded-full bg-[#FF2D55]/15 mx-auto mb-4">
+          <Lock className="text-[#FF2D55]" />
         </div>
-        <h1 className="text-center text-xl font-bold mb-1 text-[#F1F5F9]">CineVault Admin</h1>
+        <h1 className="text-center text-xl font-bold mb-1 text-[#F1F5F9]">DesiHotVault Admin</h1>
         <p className="text-center text-xs text-[#64748B] mb-5">Enter the admin password</p>
         <input
           type="password"
           value={pw}
           onChange={(e) => { setPw(e.target.value); setErr(""); }}
           placeholder="Password"
-          className="w-full bg-[#080C14] border border-[rgba(14,165,233,0.3)] rounded px-3 py-2 text-sm outline-none focus:border-[#06B6D4]"
+          className="w-full bg-[#080C14] border border-[rgba(255,45,85,0.3)] rounded px-3 py-2 text-sm outline-none focus:border-[#FF2D55]"
         />
         {err && <p className="text-red-400 text-xs mt-2">{err}</p>}
         <button
           type="submit"
           disabled={busy}
-          className="w-full mt-4 bg-[#06B6D4] text-white font-semibold py-2 rounded hover:opacity-90 disabled:opacity-50"
+          className="w-full mt-4 bg-[#FF2D55] text-white font-semibold py-2 rounded hover:opacity-90 disabled:opacity-50"
         >
           {busy ? "Signing in…" : "Sign in"}
         </button>

@@ -8,11 +8,11 @@ const supabase = createClient(
 
 async function main() {
   // Get total count
-  const { count: total } = await supabase.from("movies").select("*", { count: "exact", head: true });
+  const { count: total } = await supabase.from("adult_series").select("*", { count: "exact", head: true });
   console.log(`\nTotal movies: ${total}`);
 
   // Get distinct categories
-  const { data: cats } = await supabase.from("movies").select("category").limit(5000);
+  const { data: cats } = await supabase.from("adult_series").select("category").limit(5000);
   const catCounts = {};
   (cats || []).forEach(r => {
     const c = r.category || "(null)";
@@ -22,7 +22,7 @@ async function main() {
   Object.entries(catCounts).sort((a,b) => b[1]-a[1]).forEach(([k,v]) => console.log(`  ${k}: ${v}`));
 
   // Get distinct platforms
-  const { data: plats } = await supabase.from("movies").select("platform").limit(5000);
+  const { data: plats } = await supabase.from("adult_series").select("platform").limit(5000);
   const platCounts = {};
   (plats || []).forEach(r => {
     const p = r.platform || "(null)";
@@ -32,7 +32,7 @@ async function main() {
   Object.entries(platCounts).sort((a,b) => b[1]-a[1]).forEach(([k,v]) => console.log(`  ${k}: ${v}`));
 
   // Get distinct types
-  const { data: types } = await supabase.from("movies").select("type").limit(5000);
+  const { data: types } = await supabase.from("adult_series").select("type").limit(5000);
   const typeCounts = {};
   (types || []).forEach(r => {
     const t = r.type || "(null)";
@@ -42,7 +42,7 @@ async function main() {
   Object.entries(typeCounts).sort((a,b) => b[1]-a[1]).forEach(([k,v]) => console.log(`  ${k}: ${v}`));
 
   // Get distinct qualities
-  const { data: quals } = await supabase.from("movies").select("quality").limit(5000);
+  const { data: quals } = await supabase.from("adult_series").select("quality").limit(5000);
   const qualCounts = {};
   (quals || []).forEach(r => {
     const q = r.quality || "(null)";
@@ -52,7 +52,7 @@ async function main() {
   Object.entries(qualCounts).sort((a,b) => b[1]-a[1]).forEach(([k,v]) => console.log(`  ${k}: ${v}`));
 
   // Check for genre / tags columns
-  const { data: sample } = await supabase.from("movies").select("*").limit(1);
+  const { data: sample } = await supabase.from("adult_series").select("*").limit(1);
   if (sample && sample[0]) {
     console.log("\n--- SAMPLE ROW KEYS ---");
     console.log(Object.keys(sample[0]).join(", "));

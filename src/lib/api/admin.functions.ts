@@ -77,7 +77,7 @@ export const addMovie = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     await requireAdminUser(data.accessToken);
     const { data: inserted, error } = await adminClient
-      .from("movies")
+      .from("adult_series")
       .insert(data.movie)
       .select()
       .single();
@@ -92,7 +92,7 @@ export const editMovie = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     await requireAdminUser(data.accessToken);
     const { data: updated, error } = await adminClient
-      .from("movies")
+      .from("adult_series")
       .update(data.patch)
       .eq("id", data.id)
       .select()
@@ -107,7 +107,7 @@ export const deleteMovie = createServerFn({ method: "POST" })
   .validator(deleteMovieInput)
   .handler(async ({ data }) => {
     await requireAdminUser(data.accessToken);
-    const { error } = await adminClient.from("movies").delete().eq("id", data.id);
+    const { error } = await adminClient.from("adult_series").delete().eq("id", data.id);
     if (error) {
       throw new Error(error.message);
     }
@@ -119,7 +119,7 @@ export const toggleTrending = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     await requireAdminUser(data.accessToken);
     const { data: updated, error } = await adminClient
-      .from("movies")
+      .from("adult_series")
       .update({ is_trending: data.value })
       .eq("id", data.id)
       .select()
@@ -135,7 +135,7 @@ export const toggleFeatured = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     await requireAdminUser(data.accessToken);
     const { data: updated, error } = await adminClient
-      .from("movies")
+      .from("adult_series")
       .update({ is_featured: data.value })
       .eq("id", data.id)
       .select()

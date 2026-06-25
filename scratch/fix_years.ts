@@ -8,7 +8,7 @@ const client = createClient(
 async function main() {
   console.log("Fetching all movies to check years...");
   const { data: movies, error } = await client
-    .from("movies")
+    .from("adult_series")
     .select("id, title, year");
 
   if (error) {
@@ -26,7 +26,7 @@ async function main() {
       if (movie.year !== titleYear) {
         console.log(`Fixing '${title.substring(0, 60)}...' year: ${movie.year} → ${titleYear}`);
         const { error: updateError } = await client
-          .from("movies")
+          .from("adult_series")
           .update({ year: titleYear })
           .eq("id", movie.id);
         if (updateError) {

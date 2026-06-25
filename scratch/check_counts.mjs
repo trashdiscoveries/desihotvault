@@ -9,31 +9,31 @@ const supabase = createClient(
 async function main() {
   // Use head: true with count to get accurate counts via the API
   const queries = {
-    total: supabase.from("movies").select("*", { count: "exact", head: true }),
-    "4k": supabase.from("movies").select("*", { count: "exact", head: true }).ilike("quality", "4k"),
-    "FHD": supabase.from("movies").select("*", { count: "exact", head: true }).eq("quality", "FHD"),
-    "HD": supabase.from("movies").select("*", { count: "exact", head: true }).eq("quality", "HD"),
-    "Netflix (exact)": supabase.from("movies").select("*", { count: "exact", head: true }).eq("platform", "Netflix"),
-    "Netflix (ilike)": supabase.from("movies").select("*", { count: "exact", head: true }).ilike("platform", "%netflix%"),
-    "Amazon (exact)": supabase.from("movies").select("*", { count: "exact", head: true }).eq("platform", "Amazon"),
-    "Amazon (ilike)": supabase.from("movies").select("*", { count: "exact", head: true }).ilike("platform", "%amazon%"),
-    "Amazon Prime Video": supabase.from("movies").select("*", { count: "exact", head: true }).eq("platform", "Amazon Prime Video"),
-    "Disney": supabase.from("movies").select("*", { count: "exact", head: true }).ilike("platform", "%disney%"),
-    "Jio HotStar": supabase.from("movies").select("*", { count: "exact", head: true }).ilike("platform", "%hotstar%"),
-    "HBO Max": supabase.from("movies").select("*", { count: "exact", head: true }).ilike("platform", "%hbo%"),
-    "Apple TV": supabase.from("movies").select("*", { count: "exact", head: true }).ilike("platform", "%apple%"),
-    "Bollywood": supabase.from("movies").select("*", { count: "exact", head: true }).eq("category", "Bollywood"),
-    "Hollywood": supabase.from("movies").select("*", { count: "exact", head: true }).eq("category", "Hollywood"),
-    "South Indian": supabase.from("movies").select("*", { count: "exact", head: true }).eq("category", "South Indian"),
-    "Korean": supabase.from("movies").select("*", { count: "exact", head: true }).eq("category", "Korean"),
-    "Bengali": supabase.from("movies").select("*", { count: "exact", head: true }).eq("category", "Bengali"),
-    "Anime": supabase.from("movies").select("*", { count: "exact", head: true }).eq("category", "Anime"),
-    "type=movie": supabase.from("movies").select("*", { count: "exact", head: true }).eq("type", "movie"),
-    "type=series": supabase.from("movies").select("*", { count: "exact", head: true }).eq("type", "series"),
-    "null_category": supabase.from("movies").select("*", { count: "exact", head: true }).is("category", null),
-    "null_platform": supabase.from("movies").select("*", { count: "exact", head: true }).is("platform", null),
-    "null_type": supabase.from("movies").select("*", { count: "exact", head: true }).is("type", null),
-    "adult (ilike)": supabase.from("movies").select("*", { count: "exact", head: true }).ilike("category", "%adult%"),
+    total: supabase.from("adult_series").select("*", { count: "exact", head: true }),
+    "4k": supabase.from("adult_series").select("*", { count: "exact", head: true }).ilike("quality", "4k"),
+    "FHD": supabase.from("adult_series").select("*", { count: "exact", head: true }).eq("quality", "FHD"),
+    "HD": supabase.from("adult_series").select("*", { count: "exact", head: true }).eq("quality", "HD"),
+    "Netflix (exact)": supabase.from("adult_series").select("*", { count: "exact", head: true }).eq("platform", "Netflix"),
+    "Netflix (ilike)": supabase.from("adult_series").select("*", { count: "exact", head: true }).ilike("platform", "%netflix%"),
+    "Amazon (exact)": supabase.from("adult_series").select("*", { count: "exact", head: true }).eq("platform", "Amazon"),
+    "Amazon (ilike)": supabase.from("adult_series").select("*", { count: "exact", head: true }).ilike("platform", "%amazon%"),
+    "Amazon Prime Video": supabase.from("adult_series").select("*", { count: "exact", head: true }).eq("platform", "Amazon Prime Video"),
+    "Disney": supabase.from("adult_series").select("*", { count: "exact", head: true }).ilike("platform", "%disney%"),
+    "Jio HotStar": supabase.from("adult_series").select("*", { count: "exact", head: true }).ilike("platform", "%hotstar%"),
+    "HBO Max": supabase.from("adult_series").select("*", { count: "exact", head: true }).ilike("platform", "%hbo%"),
+    "Apple TV": supabase.from("adult_series").select("*", { count: "exact", head: true }).ilike("platform", "%apple%"),
+    "Bollywood": supabase.from("adult_series").select("*", { count: "exact", head: true }).eq("category", "Bollywood"),
+    "Hollywood": supabase.from("adult_series").select("*", { count: "exact", head: true }).eq("category", "Hollywood"),
+    "South Indian": supabase.from("adult_series").select("*", { count: "exact", head: true }).eq("category", "South Indian"),
+    "Korean": supabase.from("adult_series").select("*", { count: "exact", head: true }).eq("category", "Korean"),
+    "Bengali": supabase.from("adult_series").select("*", { count: "exact", head: true }).eq("category", "Bengali"),
+    "Anime": supabase.from("adult_series").select("*", { count: "exact", head: true }).eq("category", "Anime"),
+    "type=movie": supabase.from("adult_series").select("*", { count: "exact", head: true }).eq("type", "movie"),
+    "type=series": supabase.from("adult_series").select("*", { count: "exact", head: true }).eq("type", "series"),
+    "null_category": supabase.from("adult_series").select("*", { count: "exact", head: true }).is("category", null),
+    "null_platform": supabase.from("adult_series").select("*", { count: "exact", head: true }).is("platform", null),
+    "null_type": supabase.from("adult_series").select("*", { count: "exact", head: true }).is("type", null),
+    "adult (ilike)": supabase.from("adult_series").select("*", { count: "exact", head: true }).ilike("category", "%adult%"),
   };
 
   console.log("\n=== ACCURATE COUNTS (using head:true) ===\n");
@@ -44,7 +44,7 @@ async function main() {
 
   // Also check distinct platform values
   const { data: platformSamples } = await supabase
-    .from("movies")
+    .from("adult_series")
     .select("platform")
     .not("platform", "is", null)
     .limit(20);
@@ -55,7 +55,7 @@ async function main() {
 
   // Check distinct category values from a broader range
   const { data: catSamples } = await supabase
-    .from("movies")
+    .from("adult_series")
     .select("category")
     .not("category", "is", null)
     .limit(20);

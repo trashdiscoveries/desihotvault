@@ -1,11 +1,11 @@
 {
-  "name": "CineVault",
-  "short_name": "CineVault",
-  "description": "CineVault — 4K, HD, WEB-DL movies and series. Install for fast access.",
+  "name": "DesiHotVault",
+  "short_name": "DesiHotVault",
+  "description": "DesiHotVault — 4K, HD, WEB-DL movies and series. Install for fast access.",
   "start_url": ".",
   "display": "standalone",
   "background_color": "#080C14",
-  "theme_color": "#06B6D4",
+  "theme_color": "#B91C1C",
   "icons": [
     {
       "src": "/icon.svg",

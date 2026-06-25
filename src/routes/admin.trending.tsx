@@ -51,7 +51,7 @@ export function TogglePage({ field, title }: { field: "is_trending" | "is_featur
   return (
     <AdminShell>
       <h1 className="text-2xl font-bold mb-5">{title}</h1>
-      <div className="bg-[#0D1321] border border-[rgba(14,165,233,0.2)] rounded-lg divide-y divide-[rgba(14,165,233,0.1)]">
+      <div className="bg-[#0D1321] border border-[rgba(255,45,85,0.2)] rounded-lg divide-y divide-[rgba(255,45,85,0.1)]">
         {loading ? (
           <div className="p-8 text-center text-[#64748B]">Loading movies…</div>
         ) : rows.map((m) => {
@@ -63,7 +63,7 @@ export function TogglePage({ field, title }: { field: "is_trending" | "is_featur
                 <p className="font-medium truncate">{m.title}</p>
                 <p className="text-xs text-[#64748B]">{m.year} · {m.quality}</p>
               </div>
-              <button onClick={() => toggle(m)} className={`w-11 h-6 rounded-full relative ${v ? "bg-[#06B6D4]" : "bg-[#374151]"}`}>
+              <button onClick={() => toggle(m)} className={`w-11 h-6 rounded-full relative ${v ? "bg-[#FF2D55]" : "bg-[#374151]"}`}>
                 <span className={`absolute top-0.5 ${v ? "left-5" : "left-0.5"} w-5 h-5 bg-white rounded-full transition-all`} />
               </button>
             </div>

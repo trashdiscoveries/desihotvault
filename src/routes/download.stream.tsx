@@ -110,7 +110,7 @@ function DownloadStreamPage() {
             showToast(`HTML extracted!`);
           } else {
             // 2. Server-side failed or returned fallback. Fallback to client-side extraction.
-            console.log("[CineVault Player] Server-side bypass failed or returned fallback. Trying client-side fallback...");
+            console.log("[DesiHotVault Player] Server-side bypass failed or returned fallback. Trying client-side fallback...");
             setStatusMessage("Serverless restriction detected. Launching client-side fallback bypasser...");
             
             const clientRes = await clientSideExtract(decodedUrl);
@@ -136,7 +136,7 @@ function DownloadStreamPage() {
             }
           }
         } catch (err: any) {
-          console.warn("[CineVault Player] Serverless extraction threw error. Trying client-side fallback...", err);
+          console.warn("[DesiHotVault Player] Serverless extraction threw error. Trying client-side fallback...", err);
           setStatusMessage("Serverless error. Launching client-side fallback bypasser...");
           
           try {
@@ -300,9 +300,9 @@ function DownloadStreamPage() {
             <Link
               to="/"
               search={{}}
-              className="text-sm text-cyan-400 hover:text-cyan-300 font-semibold transition flex items-center gap-1.5"
+              className="text-sm text-rose-300 hover:text-rose-200 font-semibold transition flex items-center gap-1.5"
             >
-              ← Back to CineVault Home
+              ← Back to DesiHotVault Home
             </Link>
             {decodedUrl && (
               <span className="text-xs text-[#64748B] font-mono">
@@ -322,8 +322,8 @@ function DownloadStreamPage() {
               <Link
                 to="/"
                 search={{}}
-                className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-cyan-500 to-cyan-400 hover:from-cyan-600 hover:to-cyan-500 text-white rounded-lg font-semibold shadow-lg hover:scale-105 transition duration-300"
-                style={{ boxShadow: "0 0 20px rgba(6, 182, 212, 0.25)" }}
+                className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-rose-500 to-rose-400 hover:from-rose-600 hover:to-rose-500 text-white rounded-lg font-semibold shadow-lg hover:scale-105 transition duration-300"
+                style={{ boxShadow: "0 0 20px rgba(255, 45, 85, 0.25)" }}
               >
                 <Home size={18} />
                 Return to Home
@@ -334,18 +334,18 @@ function DownloadStreamPage() {
             <div className="space-y-6">
               
               {/* VIDEO PLAYER CARD */}
-              <div 
-                className="bg-[#0D1321] border border-cyan-500/20 rounded-2xl overflow-hidden shadow-[0_0_40px_rgba(6,182,212,0.08)] relative"
-                style={activeStream ? { border: "1px solid rgba(6, 182, 212, 0.35)", boxShadow: "0 0 40px rgba(6, 182, 212, 0.15)" } : undefined}
+
+              <div className="bg-[#0D1321] border border-rose-500/20 rounded-2xl overflow-hidden shadow-[0_0_40px_rgba(255,45,85,0.08)] relative"
+                style={activeStream ? { border: "1px solid rgba(255, 45, 85, 0.35)", boxShadow: "0 0 40px rgba(255, 45, 85, 0.15)" } : undefined}
               >
                 {/* Custom Overlay badges */}
                 <div className="absolute top-4 left-4 z-20 flex gap-2">
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/80 border border-cyan-500/30 text-cyan-400 text-[10px] font-bold tracking-wider uppercase backdrop-blur-md">
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/80 border border-rose-500/30 text-rose-300 text-[10px] font-bold tracking-wider uppercase backdrop-blur-md">
                     <ShieldCheck size={12} className={isExtracting || secondsLeft > 0 ? "animate-spin" : ""} />
                     {secondsLeft > 0 ? "Securing connection" : isExtracting ? "Bypassing intermediate gateways" : "Bypass Engine Active"}
                   </div>
                   {activeStream && (
-                    <div className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-cyan-950/80 border border-cyan-500/30 text-cyan-300 text-[10px] font-extrabold tracking-wider uppercase backdrop-blur-md">
+                    <div className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-rose-950/80 border border-rose-500/30 text-rose-300 text-[10px] font-extrabold tracking-wider uppercase backdrop-blur-md">
                       {activeStream.quality.toUpperCase()} Quality
                     </div>
                   )}
@@ -356,7 +356,7 @@ function DownloadStreamPage() {
                   <div className="absolute top-4 right-4 z-20" ref={settingsRef}>
                     <button
                       onClick={() => setSettingsOpen(!settingsOpen)}
-                      className="p-2 rounded-full bg-black/80 border border-cyan-500/30 text-cyan-400 hover:text-white hover:scale-105 transition duration-200 backdrop-blur-md relative"
+                      className="p-2 rounded-full bg-black/80 border border-rose-500/30 text-rose-300 hover:text-white hover:scale-105 transition duration-200 backdrop-blur-md relative"
                       title="Player Settings"
                     >
                       <Settings size={18} className={settingsOpen ? "rotate-90 transition-transform duration-300" : "transition-transform"} />
@@ -364,12 +364,12 @@ function DownloadStreamPage() {
 
                     {/* Settings Dropdown Panel */}
                     {settingsOpen && (
-                      <div className="absolute right-0 mt-2 w-64 bg-[#0D1321]/95 border border-cyan-500/30 rounded-xl p-4 shadow-[0_0_30px_rgba(6,182,212,0.25)] backdrop-blur-lg animate-fade-up z-50 text-sm">
+                      <div className="absolute right-0 mt-2 w-64 bg-[#0D1321]/95 border border-rose-500/30 rounded-xl p-4 shadow-[0_0_30px_rgba(255,45,85,0.25)] backdrop-blur-lg animate-fade-up z-50 text-sm">
                         
                         {/* Quality Section */}
                         {streams.length > 1 && (
                           <div className="mb-4">
-                            <h4 className="text-cyan-400 font-bold text-xs uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                            <h4 className="text-rose-300 font-bold text-xs uppercase tracking-wider mb-2 flex items-center gap-1.5">
                               Quality Source
                             </h4>
                             <div className="space-y-1">
@@ -377,13 +377,13 @@ function DownloadStreamPage() {
                                 <button
                                   key={s.quality}
                                   onClick={() => handleQualityChange(s)}
-                                  className="w-full px-3 py-1.5 rounded-lg flex items-center justify-between text-left hover:bg-cyan-950/30 text-xs font-semibold transition"
+                                  className="w-full px-3 py-1.5 rounded-lg flex items-center justify-between text-left hover:bg-rose-950/30 text-xs font-semibold transition"
                                 >
-                                  <span className={activeStream.quality === s.quality ? "text-cyan-400 font-bold" : "text-[#CBD5E1]"}>
+                                  <span className={activeStream.quality === s.quality ? "text-rose-300 font-bold" : "text-[#CBD5E1]"}>
                                     {s.quality.toUpperCase()}
                                   </span>
                                   {activeStream.quality === s.quality && (
-                                    <Check size={14} className="text-cyan-400" />
+                                    <Check size={14} className="text-rose-300" />
                                   )}
                                 </button>
                               ))}
@@ -393,7 +393,7 @@ function DownloadStreamPage() {
 
                         {/* Subtitles Section */}
                         <div>
-                          <h4 className="text-cyan-400 font-bold text-xs uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                          <h4 className="text-rose-300 font-bold text-xs uppercase tracking-wider mb-2 flex items-center gap-1.5">
                             <Captions size={12} /> Captions
                           </h4>
                           <div className="space-y-1">
@@ -403,13 +403,13 @@ function DownloadStreamPage() {
                                 setSettingsOpen(false);
                                 showToast("Captions disabled");
                               }}
-                              className="w-full px-3 py-1.5 rounded-lg flex items-center justify-between text-left hover:bg-cyan-950/30 text-xs font-semibold transition"
+                              className="w-full px-3 py-1.5 rounded-lg flex items-center justify-between text-left hover:bg-rose-950/30 text-xs font-semibold transition"
                             >
-                              <span className={activeSubtitle === "off" ? "text-cyan-400 font-bold" : "text-[#CBD5E1]"}>
+                              <span className={activeSubtitle === "off" ? "text-rose-300 font-bold" : "text-[#CBD5E1]"}>
                                 Off
                               </span>
                               {activeSubtitle === "off" && (
-                                <Check size={14} className="text-cyan-400" />
+                                <Check size={14} className="text-rose-300" />
                               )}
                             </button>
                             
@@ -421,13 +421,13 @@ function DownloadStreamPage() {
                                   setSettingsOpen(false);
                                   showToast(`Enabled ${sub.label} subtitles`);
                                 }}
-                                className="w-full px-3 py-1.5 rounded-lg flex items-center justify-between text-left hover:bg-cyan-950/30 text-xs font-semibold transition"
+                                className="w-full px-3 py-1.5 rounded-lg flex items-center justify-between text-left hover:bg-rose-950/30 text-xs font-semibold transition"
                               >
-                                <span className={activeSubtitle === sub.label ? "text-cyan-400 font-bold" : "text-[#CBD5E1]"}>
+                                <span className={activeSubtitle === sub.label ? "text-rose-300 font-bold" : "text-[#CBD5E1]"}>
                                   {sub.label}
                                 </span>
                                 {activeSubtitle === sub.label && (
-                                  <Check size={14} className="text-cyan-400" />
+                                  <Check size={14} className="text-rose-300" />
                                 )}
                               </button>
                             ))}
@@ -448,9 +448,9 @@ function DownloadStreamPage() {
                     /* LOADING STATE */
                     <div className="text-center p-6 space-y-4">
                       <div className="relative w-20 h-20 mx-auto flex items-center justify-center">
-                        <div className="absolute inset-0 rounded-full border-4 border-cyan-500/20"></div>
-                        <div className="absolute inset-0 rounded-full border-4 border-t-cyan-500 animate-spin"></div>
-                        <Play size={24} className="text-cyan-500/60 animate-pulse ml-0.5" />
+                        <div className="absolute inset-0 rounded-full border-4 border-rose-500/20"></div>
+                        <div className="absolute inset-0 rounded-full border-4 border-t-rose-500 animate-spin"></div>
+                        <Play size={24} className="text-rose-500/60 animate-pulse ml-0.5" />
                       </div>
                       <div className="space-y-1.5">
                         <p className="text-[#CBD5E1] text-sm font-semibold">{statusMessage}</p>
@@ -460,7 +460,7 @@ function DownloadStreamPage() {
                   ) : isFallbackMode ? (
                     /* FALLBACK MODE: SECURE GATEWAY REQUIRED */
                     <div className="text-center p-6 md:p-8 space-y-4 max-w-lg animate-fade-up">
-                      <div className="w-12 h-12 rounded-full bg-cyan-950/50 border border-cyan-500/30 flex items-center justify-center mx-auto text-cyan-400">
+                      <div className="w-12 h-12 rounded-full bg-rose-950/50 border border-rose-500/30 flex items-center justify-center mx-auto text-rose-300">
                         <AlertCircle size={24} className="animate-pulse" />
                       </div>
                       <div className="space-y-1">
@@ -470,8 +470,8 @@ function DownloadStreamPage() {
                           You can easily access direct downloads, FSL, and Pixel streams by visiting the gateway page below.
                         </p>
                       </div>
-                      <div className="bg-[#090D16] border border-cyan-500/10 rounded-lg p-3 text-[11px] text-[#64748B] text-left space-y-1 font-mono">
-                        <p className="text-cyan-400 font-bold mb-0.5">💡 Bypasser Instructions:</p>
+                      <div className="bg-[#090D16] border border-rose-500/10 rounded-lg p-3 text-[11px] text-[#64748B] text-left space-y-1 font-mono">
+                        <p className="text-rose-300 font-bold mb-0.5">💡 Bypasser Instructions:</p>
                         <p>1. Click the "Open Gateway" button below.</p>
                         <p>2. Scroll down and click the green "Generate Direct Download Link" button.</p>
                         <p>3. Select "FSL Server" or "Pixel Server" for direct high-speed play/download.</p>
@@ -480,8 +480,8 @@ function DownloadStreamPage() {
                         href={decodedUrl || "#"}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-5 py-2 bg-gradient-to-r from-cyan-500 to-cyan-400 hover:from-cyan-600 hover:to-cyan-500 text-white rounded-lg text-xs font-bold shadow-lg hover:scale-105 transition duration-300"
-                        style={{ boxShadow: "0 0 20px rgba(6, 182, 212, 0.25)" }}
+                        className="inline-flex items-center gap-2 px-5 py-2 bg-gradient-to-r from-rose-500 to-rose-400 hover:from-rose-600 hover:to-rose-500 text-white rounded-lg text-xs font-bold shadow-lg hover:scale-105 transition duration-300"
+                        style={{ boxShadow: "0 0 20px rgba(255, 45, 85, 0.25)" }}
                       >
                         Open Secure Gateway Page
                       </a>
@@ -516,7 +516,7 @@ function DownloadStreamPage() {
                       <AlertCircle size={48} className="text-yellow-500 mx-auto animate-pulse" />
                       <h2 className="text-lg font-bold text-white">Direct stream extraction failed</h2>
                       <p className="text-[#64748B] text-xs leading-relaxed">
-                        CineVault couldn't parse direct stream resolutions from the target host. 
+                        DesiHotVault couldn't parse direct stream resolutions from the target host. 
                         You can still click the download button below to fetch the clean asset link directly.
                       </p>
                       <button
@@ -541,7 +541,7 @@ function DownloadStreamPage() {
                 >
                   <Info size={20} className="text-yellow-500 shrink-0 mt-0.5" />
                   <div className="text-xs text-[#CBD5E1] leading-relaxed">
-                    <span className="font-semibold text-yellow-500">MKV Container Alert:</span> MKV is a container format that has limited native decoding in web browsers. If you experience no video, audio-only playback, or seeking failure, please click the <strong className="text-cyan-400">Download File</strong> button to retrieve the ad-free file and play it in software players like VLC.
+                    <span className="font-semibold text-yellow-500">MKV Container Alert:</span> MKV is a container format that has limited native decoding in web browsers. If you experience no video, audio-only playback, or seeking failure, please click the <strong className="text-rose-300">Download File</strong> button to retrieve the ad-free file and play it in software players like VLC.
                   </div>
                 </div>
               )}
@@ -550,43 +550,43 @@ function DownloadStreamPage() {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 
                 {/* Diagnostics */}
-                <div className="md:col-span-2 bg-[#0D1321] border border-cyan-500/10 rounded-xl p-6 flex flex-col justify-between">
+                <div className="md:col-span-2 bg-[#0D1321] border border-rose-500/10 rounded-xl p-6 flex flex-col justify-between">
                   <div>
-                    <h3 className="text-sm font-bold text-cyan-400 mb-4 flex items-center gap-1.5 uppercase tracking-wide">
+                    <h3 className="text-sm font-bold text-rose-300 mb-4 flex items-center gap-1.5 uppercase tracking-wide">
                       <Info size={16} /> Player Engine Diagnostics
                     </h3>
                     <div className="space-y-3 text-xs font-mono">
-                      <div className="flex justify-between py-1.5 border-b border-cyan-500/5">
+                      <div className="flex justify-between py-1.5 border-b border-rose-500/5">
                         <span className="text-[#64748B]">Bypassed Host</span>
                         <span className="text-white font-medium">{getDomain(decodedUrl)}</span>
                       </div>
-                      <div className="flex justify-between py-1.5 border-b border-cyan-500/5">
+                      <div className="flex justify-between py-1.5 border-b border-rose-500/5">
                         <span className="text-[#64748B]">Available Streams</span>
-                        <span className="text-cyan-400 font-bold">{streams.length || "0"} qualities detected</span>
+                        <span className="text-rose-300 font-bold">{streams.length || "0"} qualities detected</span>
                       </div>
-                      <div className="flex justify-between py-1.5 border-b border-cyan-500/5">
+                      <div className="flex justify-between py-1.5 border-b border-rose-500/5">
                         <span className="text-[#64748B]">Loaded Captions</span>
                         <span className="text-white font-medium">{subtitles.length || "No"} subtitles loaded</span>
                       </div>
-                      <div className="flex justify-between py-1.5 border-b border-cyan-500/5">
+                      <div className="flex justify-between py-1.5 border-b border-rose-500/5">
                         <span className="text-[#64748B]">Stream Engine</span>
                         <span className="text-emerald-400 font-medium">Multi-Quality Intercept v2</span>
                       </div>
                     </div>
                   </div>
 
-                  <div className="mt-6 pt-4 border-t border-cyan-500/5 flex flex-wrap gap-2">
+                  <div className="mt-6 pt-4 border-t border-rose-500/5 flex flex-wrap gap-2">
                     <button
                       onClick={handleCopyStream}
                       disabled={secondsLeft > 0 || isExtracting}
-                      className="px-3 py-1.5 rounded bg-[#111827] border border-cyan-500/10 text-xs text-[#CBD5E1] font-semibold hover:bg-cyan-950/20 hover:text-cyan-400 flex items-center gap-1.5 transition disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="px-3 py-1.5 rounded bg-[#111827] border border-rose-500/10 text-xs text-[#CBD5E1] font-semibold hover:bg-rose-950/20 hover:text-rose-300 flex items-center gap-1.5 transition disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       <Copy size={12} />
                       {copiedStream ? "Copied!" : `Copy ${activeStream?.quality || "Clean"} Link`}
                     </button>
                     <button
                       onClick={handleCopyOriginal}
-                      className="px-3 py-1.5 rounded bg-[#111827] border border-cyan-500/10 text-xs text-[#CBD5E1] font-semibold hover:bg-cyan-950/20 hover:text-cyan-400 flex items-center gap-1.5 transition"
+                      className="px-3 py-1.5 rounded bg-[#111827] border border-rose-500/10 text-xs text-[#CBD5E1] font-semibold hover:bg-rose-950/20 hover:text-rose-300 flex items-center gap-1.5 transition"
                     >
                       <Copy size={12} />
                       {copiedOriginal ? "Copied!" : "Copy Source URL"}
@@ -595,9 +595,9 @@ function DownloadStreamPage() {
                 </div>
 
                 {/* Downloader block */}
-                <div className="bg-[#0D1321] border border-cyan-500/10 rounded-xl p-6 flex flex-col justify-center text-center">
+                <div className="bg-[#0D1321] border border-rose-500/10 rounded-xl p-6 flex flex-col justify-center text-center">
                   <div className="mb-4">
-                    <div className="w-12 h-12 rounded-full bg-cyan-950/50 border border-cyan-500/30 flex items-center justify-center mx-auto mb-2 text-cyan-400">
+                    <div className="w-12 h-12 rounded-full bg-rose-950/50 border border-rose-500/30 flex items-center justify-center mx-auto mb-2 text-rose-300">
                       <Download size={20} />
                     </div>
                     <h4 className="text-white font-bold text-sm">
@@ -618,7 +618,7 @@ function DownloadStreamPage() {
                       ${
                         secondsLeft > 0 || isExtracting
                           ? "bg-[#141b2b] text-gray-500 border border-gray-800"
-                          : "bg-gradient-to-r from-cyan-500 to-cyan-400 hover:from-cyan-600 hover:to-cyan-500 shadow-[0_0_20px_rgba(6,182,212,0.2)] hover:scale-[1.02]"
+                          : "bg-gradient-to-r from-rose-500 to-rose-400 hover:from-rose-600 hover:to-rose-500 shadow-[0_0_20px_rgba(255,45,85,0.2)] hover:scale-[1.02]"
                       }
                     `}
                   >
@@ -635,7 +635,7 @@ function DownloadStreamPage() {
 
               {/* Safeguard footer */}
               <div className="text-center py-4 text-[10px] text-[#64748B]">
-                CineVault multi-quality secure link bypass engine extracts and sanitizes source tracks automatically.
+                DesiHotVault multi-quality secure link bypass engine extracts and sanitizes source tracks automatically.
               </div>
 
             </div>

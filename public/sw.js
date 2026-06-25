@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cinevault-pwa-v1';
+const CACHE_NAME = 'desihotvault-pwa-v1';
 const ASSETS_TO_CACHE = [
   '/',
   '/manifest.webmanifest',

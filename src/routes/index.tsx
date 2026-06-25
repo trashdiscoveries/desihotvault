@@ -11,18 +11,18 @@ import { CURRENT_MIRROR_INDEX, BASE_DOMAIN, getActiveCatalogUrl } from "@/lib/ut
 
 export const Route = createFileRoute("/")({
   head: () => ({
-    title: "CineVault — 4K · HD · WEB-DL · Anime Downloads",
+    title: "DesiHotVault — 4K · HD · WEB-DL · Anime Downloads",
     meta: [
-      { name: "description", content: "CineVault is your premium hub for 4K, HD, WEB-DL movies, web series, K-Drama and Anime downloads." },
-      { property: "og:title", content: "CineVault — Premium Movie & Series Downloads" },
-      { property: "og:description", content: "Download the latest 4K and HD movies, web series, anime and K-Drama at CineVault." },
+      { name: "description", content: "DesiHotVault is your premium hub for 4K, HD, WEB-DL movies, web series, K-Drama and Anime downloads." },
+      { property: "og:title", content: "DesiHotVault — Premium Movie & Series Downloads" },
+      { property: "og:description", content: "Download the latest 4K and HD movies, web series, anime and K-Drama at DesiHotVault." },
     ],
   }),
   validateSearch: (search: Record<string, unknown>) => ({
     view: (search.view as string) || undefined,
     page: Number(search.page) || 1,
-    category: (search.category as string) || undefined, // handles '4k', 'fhd', 'anime', 'kdrama', 'adult'
-    platform: (search.platform as string) || undefined, // handles 'netflix', 'amazon', 'hbo', etc.
+    category: (search.category as string) || undefined, // handles '4k', 'fhd'
+    platform: (search.platform as string) || undefined, // handles 'ullu', 'kooku', 'voovi', 'primeplay', 'neonx', 'hunters', 'rabbit movies', 'primeshots'
     type: (search.type as string) || undefined,         // handles 'movie', 'series'
     search: (search.search as string) || undefined,
     sort: (search.sort as string) || undefined,
@@ -36,15 +36,14 @@ const MOVIES_PER_PAGE = 20;
 
 const FILTER_TABS = [
   { label: "All", value: "all" },
-  { label: "4K", value: "4K" },
-  { label: "FHD", value: "FHD" },
-  { label: "Netflix", value: "Netflix" },
-  { label: "Bollywood", value: "Bollywood" },
-  { label: "Hollywood", value: "Hollywood" },
-  { label: "South Indian", value: "South" },
-  { label: "Korean", value: "Korean" },
-  { label: "Bengali", value: "Bengali" },
-  { label: "Anime", value: "Anime" },
+  { label: "Ullu", value: "Ullu" },
+  { label: "Kooku", value: "Kooku" },
+  { label: "Voovi", value: "Voovi" },
+  { label: "Primeplay", value: "Primeplay" },
+  { label: "Neonx", value: "Neonx" },
+  { label: "Hunters", value: "Hunters" },
+  { label: "Rabbit Movies", value: "Rabbit Movies" },
+  { label: "PrimeShots", value: "PrimeShots" },
   { label: "Web Series", value: "Series" },
 ];
 
@@ -116,8 +115,8 @@ function PremiumLandingPage({ }: PremiumLandingPageProps) {
         <div
           className="absolute inset-0"
           style={{
-            backgroundImage: `linear-gradient(rgba(6, 182, 212, 0.1) 1px, transparent 1px),
-                              linear-gradient(90deg, rgba(6, 182, 212, 0.1) 1px, transparent 1px)`,
+            backgroundImage: `linear-gradient(rgba(255, 45, 85, 0.1) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(255, 45, 85, 0.1) 1px, transparent 1px)`,
             backgroundSize: "50px 50px",
             animation: "slide 20s linear infinite",
           }}
@@ -127,7 +126,7 @@ function PremiumLandingPage({ }: PremiumLandingPageProps) {
       {/* Radial glow effect */}
       <div
         className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full blur-3xl opacity-15"
-        style={{ backgroundColor: "#06B6D4" }}
+        style={{ backgroundColor: "#FF2D55" }}
       />
 
       {/* Main Content Container */}
@@ -136,16 +135,16 @@ function PremiumLandingPage({ }: PremiumLandingPageProps) {
         {/* Header Section */}
         <div className="text-center space-y-6 mb-10 md:mb-12 max-w-3xl mx-auto animate-fade-up">
           <div className="flex items-center justify-center gap-3 mb-6">
-            <div className="p-3 rounded-xl" style={{ backgroundColor: "rgba(6, 182, 212, 0.1)", border: "1px solid #06B6D4" }}>
-              <Film size={28} style={{ color: "#06B6D4" }} />
+            <div className="p-3 rounded-xl" style={{ backgroundColor: "rgba(255, 45, 85, 0.1)", border: "1px solid #FF2D55" }}>
+              <Film size={28} style={{ color: "#FF2D55" }} />
             </div>
-            <span className="text-xs font-bold uppercase tracking-widest text-cyan-400">
+            <span className="text-xs font-bold uppercase tracking-widest text-rose-300">
               Advanced Cinematic Data Matrix
             </span>
           </div>
 
           <h1 className="text-6xl md:text-7xl font-black tracking-tighter text-white leading-tight">
-            CineVault
+            DesiHotVault
           </h1>
 
           <p className="text-lg md:text-xl font-light text-slate-300 leading-relaxed max-w-2xl mx-auto mb-4">
@@ -157,9 +156,9 @@ function PremiumLandingPage({ }: PremiumLandingPageProps) {
             href={catalogHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="group relative inline-flex px-10 py-3.5 rounded-lg font-bold text-base transition-all duration-300 overflow-hidden text-white bg-[#06B6D4] hover:bg-[#0891B2] hover:glow-cyan hover:scale-[1.03] mt-2 mb-4"
+            className="group relative inline-flex px-10 py-3.5 rounded-lg font-bold text-base transition-all duration-300 overflow-hidden text-white bg-[#FF2D55] hover:bg-[#B91C1C] hover:shadow-[0_0_24px_rgba(255,45,85,0.35)] hover:scale-[1.03] mt-2 mb-4"
             style={{
-              boxShadow: "0 0 20px rgba(6, 182, 212, 0.25)",
+              boxShadow: "0 0 20px rgba(255, 45, 85, 0.25)",
             }}
           >
             <span className="relative z-10 flex items-center gap-2">
@@ -168,20 +167,20 @@ function PremiumLandingPage({ }: PremiumLandingPageProps) {
           </a>
         </div>
 
-        {/* About CineVault Section */}
-        <div className="bg-[#111827] border border-cyan-500/10 rounded-2xl p-8 md:p-12 mb-16 max-w-4xl mx-auto animate-fade-up" style={{ animationDelay: "0.1s" }}>
+        {/* About DesiHotVault Section */}
+        <div className="bg-[#111827] border border-rose-500/10 rounded-2xl p-8 md:p-12 mb-16 max-w-4xl mx-auto animate-fade-up" style={{ animationDelay: "0.1s" }}>
           <h2 className="text-2xl font-bold text-white mb-4 flex items-center gap-2">
-            <span style={{ color: "#06B6D4" }}>★</span> About CineVault
+            <span style={{ color: "#FF2D55" }}>★</span> About DesiHotVault
           </h2>
           <p className="text-slate-300 leading-relaxed">
-            CineVault is an advanced cinematic data matrix and administrative information engine for global movies, web series, and anime content. We provide a clean, ad-free environment with strict user privacy standards and high structural quality. Our mission is to aggregate comprehensive metadata, ratings, and streaming availability information to help cinema enthusiasts discover their next favorite content across all major platforms worldwide.
+            DesiHotVault is an advanced cinematic data matrix and administrative information engine for global movies, web series, and anime content. We provide a clean, ad-free environment with strict user privacy standards and high structural quality. Our mission is to aggregate comprehensive metadata, ratings, and streaming availability information to help cinema enthusiasts discover their next favorite content across all major platforms worldwide.
           </p>
         </div>
 
-        {/* Why Choose CineVault - Feature Grid */}
+        {/* Why Choose DesiHotVault - Feature Grid */}
         <div className="mb-20">
           <h2 className="text-2xl md:text-3xl font-bold text-white mb-12 text-center flex items-center justify-center gap-2">
-            <span style={{ color: "#06B6D4" }}>★</span> Why Choose CineVault <span style={{ color: "#06B6D4" }}>★</span>
+            <span style={{ color: "#FF2D55" }}>★</span> Why Choose DesiHotVault <span style={{ color: "#FF2D55" }}>★</span>
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {features.map((feature, idx) => {
@@ -191,20 +190,20 @@ function PremiumLandingPage({ }: PremiumLandingPageProps) {
                   key={idx}
                   className="p-6 rounded-xl border bg-[#0D1321] transition-all duration-300 hover:scale-105 hover:shadow-lg"
                   style={{
-                    borderColor: "rgba(6, 182, 212, 0.2)",
+                    borderColor: "rgba(255, 45, 85, 0.2)",
                   }}
                   onMouseEnter={(e) => {
-                    (e.currentTarget as HTMLElement).style.borderColor = "#06B6D4";
+                    (e.currentTarget as HTMLElement).style.borderColor = "#FF2D55";
                     (e.currentTarget as HTMLElement).style.boxShadow = "0 0 20px rgba(6, 182, 212, 0.15)";
                   }}
                   onMouseLeave={(e) => {
-                    (e.currentTarget as HTMLElement).style.borderColor = "rgba(6, 182, 212, 0.2)";
+                    (e.currentTarget as HTMLElement).style.borderColor = "rgba(255, 45, 85, 0.2)";
                     (e.currentTarget as HTMLElement).style.boxShadow = "none";
                   }}
                 >
                   <div className="flex items-start gap-4">
-                    <div className="p-3 rounded-lg" style={{ backgroundColor: "rgba(6, 182, 212, 0.1)" }}>
-                      <Icon size={24} style={{ color: "#06B6D4" }} />
+                    <div className="p-3 rounded-lg" style={{ backgroundColor: "rgba(255, 45, 85, 0.1)" }}>
+                      <Icon size={24} style={{ color: "#FF2D55" }} />
                     </div>
                     <div className="flex-1">
                       <h3 className="text-sm font-bold text-white mb-2">{feature.title}</h3>
@@ -218,7 +217,7 @@ function PremiumLandingPage({ }: PremiumLandingPageProps) {
         </div>
 
         {/* CTA Section */}
-        <div className="bg-gradient-to-br from-[#111827] to-[#0D1321] border border-cyan-500/20 rounded-2xl p-12 text-center mb-20 max-w-2xl mx-auto animate-fade-up" style={{ animationDelay: "0.2s" }}>
+        <div className="bg-gradient-to-br from-[#111827] to-[#0D1321] border border-rose-500/20 rounded-2xl p-12 text-center mb-20 max-w-2xl mx-auto animate-fade-up" style={{ animationDelay: "0.2s" }}>
           <h3 className="text-3xl font-bold text-white mb-4">Join Our Community</h3>
           <p className="text-slate-300 mb-8 text-lg">
             Explore thousands of movies, series, and anime with advanced filtering, reviews, and ratings. Discover your next favorite content today.
@@ -231,15 +230,15 @@ function PremiumLandingPage({ }: PremiumLandingPageProps) {
             rel="noopener noreferrer"
             className="group relative inline-flex px-12 py-4 rounded-xl font-bold text-lg transition-all duration-300 overflow-hidden text-white"
             style={{
-              background: "linear-gradient(135deg, #06B6D4 0%, #0891b2 100%)",
-              boxShadow: "0 0 30px rgba(6, 182, 212, 0.3)",
+              background: "linear-gradient(135deg, #FF2D55 0%, #B91C1C 100%)",
+              boxShadow: "0 0 30px rgba(255, 45, 85, 0.3)",
             }}
             onMouseEnter={(e) => {
               (e.currentTarget as HTMLElement).style.boxShadow = "0 0 50px rgba(6, 182, 212, 0.5)";
               (e.currentTarget as HTMLElement).style.transform = "scale(1.05)";
             }}
             onMouseLeave={(e) => {
-              (e.currentTarget as HTMLElement).style.boxShadow = "0 0 30px rgba(6, 182, 212, 0.3)";
+              (e.currentTarget as HTMLElement).style.boxShadow = "0 0 30px rgba(255, 45, 85, 0.3)";
               (e.currentTarget as HTMLElement).style.transform = "scale(1)";
             }}
           >
@@ -263,19 +262,19 @@ function PremiumLandingPage({ }: PremiumLandingPageProps) {
         {/* Stats Section */}
         <div className="grid grid-cols-3 gap-8 text-center mb-20 border-t border-slate-700 pt-12">
           <div>
-            <p className="text-4xl md:text-5xl font-black" style={{ color: "#06B6D4" }}>
+            <p className="text-4xl md:text-5xl font-black" style={{ color: "#FF2D55" }}>
               3100+
             </p>
             <p className="text-xs text-slate-500 mt-3 uppercase tracking-wider">Titles Available</p>
           </div>
           <div>
-            <p className="text-4xl md:text-5xl font-black" style={{ color: "#06B6D4" }}>
+            <p className="text-4xl md:text-5xl font-black" style={{ color: "#FF2D55" }}>
               4K/HD
             </p>
             <p className="text-xs text-slate-500 mt-3 uppercase tracking-wider">Max Quality</p>
           </div>
           <div>
-            <p className="text-4xl md:text-5xl font-black" style={{ color: "#06B6D4" }}>
+            <p className="text-4xl md:text-5xl font-black" style={{ color: "#FF2D55" }}>
               99.9%
             </p>
             <p className="text-xs text-slate-500 mt-3 uppercase tracking-wider">Uptime</p>
@@ -287,23 +286,23 @@ function PremiumLandingPage({ }: PremiumLandingPageProps) {
       <div className="relative z-10 border-t border-slate-700 py-12 px-4 text-center bg-[#0D1321]/50">
         <div className="max-w-4xl mx-auto space-y-6">
           <p className="text-xs text-slate-400 leading-relaxed">
-            <span className="font-bold text-slate-300">⚖️ Legal Notice:</span> CineVault operates as an administrative metadata matrix and content information repository. We do not host, store, stream, or distribute any media files. All content links provided are sourced from public third-party platforms. We comply with all DMCA regulations and intellectual property laws. For copyright claims or inquiries, contact: legal@cinevault.cv or DMCA@cinevault.cv
+            <span className="font-bold text-slate-300">⚖️ Legal Notice:</span> DesiHotVault operates as an administrative metadata matrix and content information repository. We do not host, store, stream, or distribute any media files. All content links provided are sourced from public third-party platforms. We comply with all DMCA regulations and intellectual property laws. For copyright claims or inquiries, contact: legal@desihotvault.cv or DMCA@desihotvault.cv
           </p>
 
           <div className="flex flex-wrap justify-center gap-4 text-xs font-semibold">
-            <Link to="/about-us" className="text-[#64748B] hover:text-[#06B6D4] transition duration-200">About Us</Link>
+            <Link to="/about-us" className="text-[#64748B] hover:text-[#FF2D55] transition duration-200">About Us</Link>
             <span className="text-[#64748B]">·</span>
-            <Link to="/privacy-policy" className="text-[#64748B] hover:text-[#06B6D4] transition duration-200">Privacy Policy</Link>
+            <Link to="/privacy-policy" className="text-[#64748B] hover:text-[#FF2D55] transition duration-200">Privacy Policy</Link>
             <span className="text-[#64748B]">·</span>
-            <Link to="/contact-us" className="text-[#64748B] hover:text-[#06B6D4] transition duration-200">Contact Us</Link>
+            <Link to="/contact-us" className="text-[#64748B] hover:text-[#FF2D55] transition duration-200">Contact Us</Link>
           </div>
 
           <div className="text-xs text-slate-500 font-medium space-y-2">
             <div>
-              © 2026 CineVault. All rights reserved. | Terms of Service | DMCA
+              © 2026 DesiHotVault. All rights reserved. | Terms of Service | DMCA
             </div>
             <div className="text-sm pt-2">
-              Developed by <span className="text-[#06B6D4] font-bold tracking-wide hover:text-[#22d3ee] transition duration-300" style={{ textShadow: "0 0 10px rgba(6, 182, 212, 0.6)" }}>Uzair Ahmad</span>
+              Built for <span className="text-[#FF2D55] font-bold tracking-wide transition duration-300">DesiHotVault</span>
             </div>
           </div>
         </div>
@@ -366,7 +365,7 @@ function Home() {
   const showLandingOnly = hostname === BASE_DOMAIN || hostname === `www.${BASE_DOMAIN}`;
   
   // Catalog domain matching
-  const isCatalogDomain = /movie\.cinevault\.xyz$/i.test(hostname) || hostname.endsWith(".vercel.app") || isDev;
+  const isCatalogDomain = /movie\.desihotvault\.to$/i.test(hostname) || hostname.endsWith(".vercel.app") || isDev;
   
   // Outdated mirror detection
   const subdomainMatch = subdomainPrefix.match(/^(\d+)movie$/);
@@ -393,9 +392,9 @@ function Home() {
   // Dynamic Page Titles & SEO Meta
   useEffect(() => {
     if (view === "catalog") {
-      document.title = `Browse Movies & Series | Page ${page || 1} - CineVault`;
+      document.title = `Browse Movies & Series | Page ${page || 1} - DesiHotVault`;
     } else {
-      document.title = "CineVault - Comprehensive Streaming Guide & Reviews";
+      document.title = "DesiHotVault - Comprehensive Streaming Guide & Reviews";
     }
   }, [view, page]);
 
@@ -436,13 +435,14 @@ function Home() {
   const getFilterValue = () => {
     if (category && category.toLowerCase() === "4k") return "4K";
     if (category && category.toLowerCase() === "fhd") return "FHD";
-    if (platform && platform.toLowerCase() === "netflix") return "Netflix";
-    if (category && category.toLowerCase() === "bollywood") return "Bollywood";
-    if (category && category.toLowerCase() === "hollywood") return "Hollywood";
-    if (category && category.toLowerCase() === "south") return "South";
-    if (category && category.toLowerCase() === "korean") return "Korean";
-    if (category && category.toLowerCase() === "bengali") return "Bengali";
-    if (category && category.toLowerCase() === "anime") return "Anime";
+    if (platform && platform.toLowerCase() === "ullu") return "Ullu";
+    if (platform && platform.toLowerCase() === "kooku") return "Kooku";
+    if (platform && platform.toLowerCase() === "voovi") return "Voovi";
+    if (platform && platform.toLowerCase() === "primeplay") return "Primeplay";
+    if (platform && platform.toLowerCase() === "neonx") return "Neonx";
+    if (platform && platform.toLowerCase() === "hunters") return "Hunters";
+    if (platform && platform.toLowerCase() === "rabbit movies") return "Rabbit Movies";
+    if (platform && platform.toLowerCase() === "primeshots") return "PrimeShots";
     if (type && type.toLowerCase() === "series") return "Series";
     return "";
   };
@@ -555,13 +555,14 @@ function Home() {
     if (!category && !platform && !type) return "all";
     if (category === "4k") return "4K";
     if (category === "fhd") return "FHD";
-    if (platform?.toLowerCase() === "netflix") return "Netflix";
-    if (category === "bollywood") return "Bollywood";
-    if (category === "hollywood") return "Hollywood";
-    if (category === "south") return "South";
-    if (category === "korean") return "Korean";
-    if (category === "bengali") return "Bengali";
-    if (category === "anime") return "Anime";
+    if (platform?.toLowerCase() === "ullu") return "Ullu";
+    if (platform?.toLowerCase() === "kooku") return "Kooku";
+    if (platform?.toLowerCase() === "voovi") return "Voovi";
+    if (platform?.toLowerCase() === "primeplay") return "Primeplay";
+    if (platform?.toLowerCase() === "neonx") return "Neonx";
+    if (platform?.toLowerCase() === "hunters") return "Hunters";
+    if (platform?.toLowerCase() === "rabbit movies") return "Rabbit Movies";
+    if (platform?.toLowerCase() === "primeshots") return "PrimeShots";
     if (type === "series") return "Series";
     return "all";
   };
@@ -574,13 +575,14 @@ function Home() {
     };
     if (tabValue === "4K") return { ...cleanFilters, category: "4k" };
     if (tabValue === "FHD") return { ...cleanFilters, category: "fhd" };
-    if (tabValue === "Netflix") return { ...cleanFilters, platform: "netflix" };
-    if (tabValue === "Bollywood") return { ...cleanFilters, category: "bollywood" };
-    if (tabValue === "Hollywood") return { ...cleanFilters, category: "hollywood" };
-    if (tabValue === "South") return { ...cleanFilters, category: "south" };
-    if (tabValue === "Korean") return { ...cleanFilters, category: "korean" };
-    if (tabValue === "Bengali") return { ...cleanFilters, category: "bengali" };
-    if (tabValue === "Anime") return { ...cleanFilters, category: "anime" };
+    if (tabValue === "Ullu") return { ...cleanFilters, platform: "Ullu" };
+    if (tabValue === "Kooku") return { ...cleanFilters, platform: "Kooku" };
+    if (tabValue === "Voovi") return { ...cleanFilters, platform: "Voovi" };
+    if (tabValue === "Primeplay") return { ...cleanFilters, platform: "Primeplay" };
+    if (tabValue === "Neonx") return { ...cleanFilters, platform: "Neonx" };
+    if (tabValue === "Hunters") return { ...cleanFilters, platform: "Hunters" };
+    if (tabValue === "Rabbit Movies") return { ...cleanFilters, platform: "Rabbit Movies" };
+    if (tabValue === "PrimeShots") return { ...cleanFilters, platform: "PrimeShots" };
     if (tabValue === "Series") return { ...cleanFilters, type: "series" };
     return cleanFilters;
   };
@@ -653,7 +655,7 @@ function Home() {
                   }),
                 });
               }}
-              className="px-3 py-2 rounded-lg bg-[#111827] border border-[rgba(14,165,233,0.15)] text-[#F1F5F9] focus:border-[#06B6D4] focus:outline-none text-xs font-semibold cursor-pointer"
+              className="px-3 py-2 rounded-lg bg-[#111827] border border-[rgba(255,45,85,0.15)] text-[#F1F5F9] focus:border-[#FF2D55] focus:outline-none text-xs font-semibold cursor-pointer"
             >
               {SORT_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -669,26 +671,26 @@ function Home() {
           {/* Live Search Input & Toggle Filters trigger row */}
           <div className="flex gap-3 items-center">
             <div className="flex-1 relative">
-              <SearchIcon className="absolute left-4 top-1/2 -translate-y-1/2 text-[#06B6D4]" size={18} />
+              <SearchIcon className="absolute left-4 top-1/2 -translate-y-1/2 text-[#FF2D55]" size={18} />
               <input
                 type="text"
                 placeholder="Search catalog by movie title, series name..."
                 value={searchInput}
                 onChange={(e) => handleSearch(e.target.value)}
-                className="w-full pl-11 pr-4 py-3.5 rounded-xl bg-[#0D1321] border border-[rgba(14,165,233,0.15)] text-[#F1F5F9] placeholder-[#64748B] focus:border-[#06B6D4] focus:outline-none text-sm transition shadow-inner focus:shadow-[0_0_20px_rgba(6,182,212,0.1)]"
+                className="w-full pl-11 pr-4 py-3.5 rounded-xl bg-[#0D1321] border border-[rgba(255,45,85,0.15)] text-[#F1F5F9] placeholder-[#64748B] focus:border-[#FF2D55] focus:outline-none text-sm transition shadow-inner focus:shadow-[0_0_20px_rgba(255,45,85,0.1)]"
               />
             </div>
             
             {/* Slide-Over Toggle Button */}
             <button
               onClick={() => setIsFilterOpen(true)}
-              className="px-5 py-3.5 rounded-xl bg-[#0D1321] border border-cyan-500/30 text-cyan-400 hover:text-white hover:bg-cyan-950/20 hover:border-cyan-500 flex items-center gap-2 font-bold text-sm transition shadow-md cursor-pointer whitespace-nowrap relative"
+              className="px-5 py-3.5 rounded-xl bg-[#0D1321] border border-rose-500/30 text-rose-300 hover:text-white hover:bg-rose-950/20 hover:border-rose-500 flex items-center gap-2 font-bold text-sm transition shadow-md cursor-pointer whitespace-nowrap relative"
               style={{ boxShadow: "0 0 15px rgba(6, 182, 212, 0.05)" }}
             >
               <SlidersHorizontal size={16} />
               <span>Filters</span>
               {(genres || years) && (
-                <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(6,182,212,1)]" />
+                <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-rose-300 shadow-[0_0_8px_rgba(255,45,85,1)]" />
               )}
             </button>
           </div>
@@ -715,8 +717,8 @@ function Home() {
                     }
                     className={`shrink-0 px-4 py-2 rounded-full text-xs font-semibold transition whitespace-nowrap cursor-pointer ${
                       isActive
-                        ? "bg-gradient-to-r from-cyan-500 to-cyan-400 text-white shadow-md shadow-cyan-500/20"
-                        : "bg-[#111827] text-[#64748B] border border-[rgba(14,165,233,0.15)] hover:bg-gray-800/60 hover:text-white hover:border-gray-700/50 transition-all duration-200 cursor-pointer"
+                        ? "bg-gradient-to-r from-rose-500 to-rose-400 text-white shadow-md shadow-rose-500/20"
+                        : "bg-[#111827] text-[#64748B] border border-[rgba(255,45,85,0.15)] hover:bg-gray-800/60 hover:text-white hover:border-gray-700/50 transition-all duration-200 cursor-pointer"
                     }`}
                   >
                     {tab.label} <span className="text-[10px] opacity-75">({count})</span>
@@ -737,8 +739,8 @@ function Home() {
             <MovieGrid movies={movies} loading={false} />
           ) : (
             /* Custom NO MATCHES overlay placeholder */
-            <div className="text-center py-20 bg-[#0D1321] border border-cyan-500/10 rounded-2xl p-8 max-w-xl mx-auto animate-fade-up">
-              <AlertCircle size={48} className="text-[#06B6D4]/70 mx-auto mb-4 animate-pulse" />
+            <div className="text-center py-20 bg-[#0D1321] border border-rose-500/10 rounded-2xl p-8 max-w-xl mx-auto animate-fade-up">
+              <AlertCircle size={48} className="text-[#FF2D55]/70 mx-auto mb-4 animate-pulse" />
               <h3 className="text-lg font-bold text-[#F1F5F9] mb-2">
                 No Cinematic Records Found for this Query
               </h3>
@@ -747,8 +749,8 @@ function Home() {
               </p>
               <button
                 onClick={handleResetAll}
-                className="inline-flex items-center gap-2 px-6 py-2.5 bg-gradient-to-r from-cyan-500 to-cyan-400 hover:from-cyan-600 hover:to-cyan-500 text-white rounded-lg font-bold shadow-lg hover:scale-105 transition duration-300 text-xs tracking-wide uppercase cursor-pointer"
-                style={{ boxShadow: "0 0 15px rgba(6, 182, 212, 0.2)" }}
+                className="inline-flex items-center gap-2 px-6 py-2.5 bg-gradient-to-r from-rose-500 to-rose-400 hover:from-rose-600 hover:to-rose-500 text-white rounded-lg font-bold shadow-lg hover:scale-105 transition duration-300 text-xs tracking-wide uppercase cursor-pointer"
+                style={{ boxShadow: "0 0 15px rgba(255, 45, 85, 0.2)" }}
               >
                 Reset Search
               </button>
@@ -757,7 +759,7 @@ function Home() {
 
           {/* Pagination controls */}
           {!loading && totalPages > 1 && (
-            <div className="mt-8 space-y-4 border-t border-cyan-500/5 pt-6">
+            <div className="mt-8 space-y-4 border-t border-rose-500/5 pt-6">
               
               {/* Desktop Pagination */}
               <div className="hidden md:flex justify-center items-center gap-2 flex-wrap">
@@ -771,7 +773,7 @@ function Home() {
                   className={`p-2.5 rounded-lg transition ${
                     page === 1
                       ? "bg-[#111827] text-[#64748B] cursor-not-allowed border border-transparent"
-                      : "bg-[#111827] text-[#F1F5F9] hover:border-[#06B6D4]/50 border border-[rgba(14,165,233,0.15)] cursor-pointer"
+                      : "bg-[#111827] text-[#F1F5F9] hover:border-[#FF2D55]/50 border border-[rgba(255,45,85,0.15)] cursor-pointer"
                   }`}
                 >
                   <ChevronLeft size={16} />
@@ -797,8 +799,8 @@ function Home() {
                       }}
                       className={`w-9 h-9 rounded-lg text-xs font-bold transition cursor-pointer ${
                         isActive
-                          ? "bg-[#06B6D4] text-white shadow-md shadow-cyan-500/20"
-                          : "bg-[#111827] text-[#F1F5F9] border border-[rgba(14,165,233,0.15)] hover:border-[#06B6D4]/50"
+                          ? "bg-[#FF2D55] text-white shadow-md shadow-rose-500/20"
+                          : "bg-[#111827] text-[#F1F5F9] border border-[rgba(255,45,85,0.15)] hover:border-[#FF2D55]/50"
                       }`}
                     >
                       {pageNum}
@@ -816,7 +818,7 @@ function Home() {
                   className={`p-2.5 rounded-lg transition ${
                     page === totalPages
                       ? "bg-[#111827] text-[#64748B] cursor-not-allowed border border-transparent"
-                      : "bg-[#111827] text-[#F1F5F9] hover:border-[#06B6D4]/50 border border-[rgba(14,165,233,0.15)] cursor-pointer"
+                      : "bg-[#111827] text-[#F1F5F9] hover:border-[#FF2D55]/50 border border-[rgba(255,45,85,0.15)] cursor-pointer"
                   }`}
                 >
                   <ChevronRight size={16} />
@@ -831,7 +833,7 @@ function Home() {
                     scrollToCatalogGrid();
                   }}
                   disabled={page === 1}
-                  className={`p-2 rounded border border-[rgba(14,165,233,0.15)] ${page === 1 ? "text-[#64748B] cursor-not-allowed bg-transparent" : "text-[#F1F5F9] bg-[#111827]"}`}
+                  className={`p-2 rounded border border-[rgba(255,45,85,0.15)] ${page === 1 ? "text-[#64748B] cursor-not-allowed bg-transparent" : "text-[#F1F5F9] bg-[#111827]"}`}
                 >
                   <ChevronLeft size={16} />
                 </button>
@@ -844,7 +846,7 @@ function Home() {
                     scrollToCatalogGrid();
                   }}
                   disabled={page === totalPages}
-                  className={`p-2 rounded border border-[rgba(14,165,233,0.15)] ${page === totalPages ? "text-[#64748B] cursor-not-allowed bg-transparent" : "text-[#F1F5F9] bg-[#111827]"}`}
+                  className={`p-2 rounded border border-[rgba(255,45,85,0.15)] ${page === totalPages ? "text-[#64748B] cursor-not-allowed bg-transparent" : "text-[#F1F5F9] bg-[#111827]"}`}
                 >
                   <ChevronRight size={16} />
                 </button>
@@ -868,15 +870,15 @@ function Home() {
 
       {/* Drawer Body content */}
       <div
-        className={`fixed top-0 left-0 h-full w-80 bg-[#131926]/95 border-r border-cyan-500/20 backdrop-blur-md shadow-2xl z-50 p-6 overflow-y-auto transform transition-transform duration-300 flex flex-col justify-between ${
+        className={`fixed top-0 left-0 h-full w-80 bg-[#131926]/95 border-r border-rose-500/20 backdrop-blur-md shadow-2xl z-50 p-6 overflow-y-auto transform transition-transform duration-300 flex flex-col justify-between ${
           isFilterOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
         <div className="space-y-6">
           {/* Drawer Header */}
-          <div className="flex justify-between items-center pb-4 border-b border-cyan-500/10">
+          <div className="flex justify-between items-center pb-4 border-b border-rose-500/10">
             <div className="flex items-center gap-2">
-              <SlidersHorizontal size={16} className="text-cyan-400" />
+              <SlidersHorizontal size={16} className="text-rose-300" />
               <span className="font-bold text-[#F1F5F9] text-xs uppercase tracking-wider">Filters Matrix</span>
             </div>
             <button
@@ -890,7 +892,7 @@ function Home() {
           {/* Genre Selection */}
           <div className="space-y-3">
             <div className="flex justify-between items-center">
-              <label className="block text-[10px] font-extrabold uppercase tracking-widest text-cyan-400">Genres</label>
+              <label className="block text-[10px] font-extrabold uppercase tracking-widest text-rose-300">Genres</label>
               {genres && (
                 <button
                   onClick={() => {
@@ -902,7 +904,7 @@ function Home() {
                       }),
                     });
                   }}
-                  className="text-[10px] text-[#64748B] hover:text-cyan-400 font-bold uppercase transition"
+                  className="text-[10px] text-[#64748B] hover:text-rose-300 font-bold uppercase transition"
                 >
                   Clear
                 </button>
@@ -918,12 +920,12 @@ function Home() {
                     onClick={() => handleToggleGenre(g)}
                     className={`px-3 py-1.5 rounded-lg border text-[11px] font-semibold transition text-left cursor-pointer select-none flex items-center gap-1.5 ${
                       isSelected
-                        ? "bg-[#06B6D4]/20 border-[#06B6D4] text-cyan-400 shadow-[0_0_8px_rgba(6,182,212,0.1)]"
-                        : "bg-[#111827]/50 border-[rgba(14,165,233,0.15)] text-[#64748B] hover:text-[#F1F5F9] hover:bg-cyan-950/10"
+                        ? "bg-[#FF2D55]/20 border-[#FF2D55] text-rose-300 shadow-[0_0_8px_rgba(255,45,85,0.1)]"
+                        : "bg-[#111827]/50 border-[rgba(255,45,85,0.15)] text-[#64748B] hover:text-[#F1F5F9] hover:bg-rose-950/10"
                     }`}
                   >
                     <span>{g}</span>
-                    {isSelected && <span className="w-1 h-1 rounded-full bg-cyan-400 shadow-[0_0_4px_rgba(6,182,212,1)]" />}
+                    {isSelected && <span className="w-1 h-1 rounded-full bg-rose-300 shadow-[0_0_4px_rgba(255,45,85,1)]" />}
                   </button>
                 );
               })}
@@ -931,9 +933,9 @@ function Home() {
           </div>
 
           {/* Release Year Selection */}
-          <div className="space-y-3 pt-4 border-t border-cyan-500/10">
+          <div className="space-y-3 pt-4 border-t border-rose-500/10">
             <div className="flex justify-between items-center">
-              <label className="block text-[10px] font-extrabold uppercase tracking-widest text-cyan-400">Release Year</label>
+              <label className="block text-[10px] font-extrabold uppercase tracking-widest text-rose-300">Release Year</label>
               {years && (
                 <button
                   onClick={() => {
@@ -945,7 +947,7 @@ function Home() {
                       }),
                     });
                   }}
-                  className="text-[10px] text-[#64748B] hover:text-cyan-400 font-bold uppercase transition"
+                  className="text-[10px] text-[#64748B] hover:text-rose-300 font-bold uppercase transition"
                 >
                   Clear
                 </button>
@@ -961,8 +963,8 @@ function Home() {
                     onClick={() => handleToggleYear(String(y))}
                     className={`py-1.5 rounded-lg border text-[11px] font-semibold text-center transition cursor-pointer select-none ${
                       isSelected
-                        ? "bg-[#06B6D4]/20 border-[#06B6D4] text-cyan-400 shadow-[0_0_8px_rgba(6,182,212,0.1)]"
-                        : "bg-[#111827]/50 border-[rgba(14,165,233,0.15)] text-[#64748B] hover:text-[#F1F5F9]"
+                        ? "bg-[#FF2D55]/20 border-[#FF2D55] text-rose-300 shadow-[0_0_8px_rgba(255,45,85,0.1)]"
+                        : "bg-[#111827]/50 border-[rgba(255,45,85,0.15)] text-[#64748B] hover:text-[#F1F5F9]"
                     }`}
                   >
                     {y}
@@ -981,7 +983,7 @@ function Home() {
               handleResetAll();
               setIsFilterOpen(false);
             }}
-            className="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-500/20 to-cyan-400/20 border border-cyan-500/30 text-cyan-400 hover:text-white hover:from-cyan-500 hover:to-cyan-400 hover:shadow-[0_0_15px_rgba(6,182,212,0.2)] transition duration-200 text-xs font-bold uppercase tracking-wider text-center mt-6 cursor-pointer"
+            className="w-full py-3 rounded-xl bg-gradient-to-r from-rose-500/20 to-rose-400/20 border border-rose-500/30 text-rose-300 hover:text-white hover:from-rose-500 hover:to-rose-400 hover:shadow-[0_0_15px_rgba(255,45,85,0.2)] transition duration-200 text-xs font-bold uppercase tracking-wider text-center mt-6 cursor-pointer"
           >
             Reset All Filters
           </button>

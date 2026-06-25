@@ -7,7 +7,7 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
 
 async function main() {
   const { count, error } = await supabase
-    .from('movies')
+    .from('adult_series')
     .select('*', { count: 'exact', head: true });
   
   if (error) {

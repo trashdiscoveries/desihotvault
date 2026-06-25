@@ -39,7 +39,7 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   console.error(error);
   const router = useRouter();
   useEffect(() => {
-    console.error("[CineVault] Root error boundary caught:", error);
+    console.error("[DesiHotVault] Root error boundary caught:", error);
   }, [error]);
 
   return (
@@ -75,17 +75,17 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    title: "CineVault — Premium 4K · HD · WEB-DL Movie Downloads",
+    title: "DesiHotVault — Premium 4K · HD · WEB-DL Movie Downloads",
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { name: "description", content: "CineVault is your premium hub for 4K, HD, WEB-DL movies, web series, K-Drama and anime downloads. Ad-free, fast, and secure." },
-      { name: "author", content: "CineVault" },
-      { property: "og:title", content: "CineVault — Premium Movie & Series Downloads" },
-      { property: "og:description", content: "Download the latest 4K, HD, and WEB-DL movies, web series, anime and K-Drama at CineVault." },
+      { name: "description", content: "DesiHotVault is your premium hub for 4K, HD, WEB-DL movies, web series, K-Drama and anime downloads. Ad-free, fast, and secure." },
+      { name: "author", content: "DesiHotVault" },
+      { property: "og:title", content: "DesiHotVault — Premium Movie & Series Downloads" },
+      { property: "og:description", content: "Download the latest 4K, HD, and WEB-DL movies, web series, anime and K-Drama at DesiHotVault." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@CineVaultHQ" },
+      { name: "twitter:site", content: "@DesiHotVaultHQ" },
     ],
     links: [
       {
@@ -107,7 +107,7 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en">
       <head>
         <HeadContent />
-        <meta name="theme-color" content="#06B6D4" />
+        <meta name="theme-color" content="#FF2D55" />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />

@@ -74,7 +74,7 @@ function ManageMovies() {
         <h1 className="text-2xl font-bold">Manage Movies</h1>
         <input
           value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search…"
-          className="bg-[#0D1321] border border-[rgba(14,165,233,0.25)] rounded px-3 py-2 text-sm outline-none focus:border-[#06B6D4]"
+          className="bg-[#0D1321] border border-[rgba(255,45,85,0.25)] rounded px-3 py-2 text-sm outline-none focus:border-[#FF2D55]"
         />
       </div>
       <div className="flex flex-col gap-4 mb-4 md:flex-row md:items-center md:justify-between">
@@ -86,10 +86,10 @@ function ManageMovies() {
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder="Search…"
-          className="bg-[#0D1321] border border-[rgba(14,165,233,0.25)] rounded px-3 py-2 text-sm outline-none focus:border-[#06B6D4]"
+          className="bg-[#0D1321] border border-[rgba(255,45,85,0.25)] rounded px-3 py-2 text-sm outline-none focus:border-[#FF2D55]"
         />
       </div>
-      <div className="overflow-x-auto bg-[#0D1321] border border-[rgba(14,165,233,0.2)] rounded-lg">
+      <div className="overflow-x-auto bg-[#0D1321] border border-[rgba(255,45,85,0.2)] rounded-lg">
         <table className="w-full text-sm">
           <thead className="bg-[#111827] text-[#64748B] uppercase text-xs">
             <tr>
@@ -106,22 +106,22 @@ function ManageMovies() {
             ) : filtered.length > 0 ? filtered.map((m) => {
               const isSeries = (m.type || "").toLowerCase() === "series";
               return (
-                <tr key={m.id} className="border-t border-[rgba(14,165,233,0.1)]">
+                <tr key={m.id} className="border-t border-[rgba(255,45,85,0.1)]">
                   <td className="p-3">
                     {m.thumbnail
                       ? <img src={m.thumbnail} className="w-10 h-14 object-cover rounded" />
-                      : <div className="w-10 h-14 rounded bg-[#111827] border border-[rgba(14,165,233,0.15)]" />}
+                      : <div className="w-10 h-14 rounded bg-[#111827] border border-[rgba(255,45,85,0.15)]" />}
                   </td>
                   <td className="p-3 font-medium">
                     {cleanTitle(m.title)}
-                    <span className={`ml-2 px-1.5 py-0.5 text-[10px] rounded font-semibold ${isSeries ? "bg-purple-500/20 text-purple-300" : "bg-cyan-500/20 text-cyan-300"}`}>
+                    <span className={`ml-2 px-1.5 py-0.5 text-[10px] rounded font-semibold ${isSeries ? "bg-purple-500/20 text-purple-300" : "bg-rose-500/20 text-rose-300"}`}>
                       {isSeries ? "📺 Series" : "🎬 Movie"}
                     </span>
                   </td>
                   <td className="p-3 text-[#64748B]">{m.year}</td>
-                  <td className="p-3 text-[#06B6D4]">{m.quality}</td>
+                  <td className="p-3 text-[#FF2D55]">{m.quality}</td>
                   <td className="p-3 text-right space-x-2">
-                    <button onClick={() => setEdit(m)} className="text-[#06B6D4] hover:opacity-80"><Pencil size={16} /></button>
+                    <button onClick={() => setEdit(m)} className="text-[#FF2D55] hover:opacity-80"><Pencil size={16} /></button>
                     <button onClick={() => del(m.id)} className="text-red-400 hover:opacity-80"><Trash2 size={16} /></button>
                   </td>
                 </tr>
@@ -184,11 +184,11 @@ function EditModal({ movie, onClose, onSaved }: { movie: Movie; onClose: () => v
       setBusy(false);
     }
   };
-  const inputCls = "w-full bg-[#080C14] border border-[rgba(14,165,233,0.25)] rounded px-3 py-2 text-sm outline-none focus:border-[#06B6D4]";
+  const inputCls = "w-full bg-[#080C14] border border-[rgba(255,45,85,0.25)] rounded px-3 py-2 text-sm outline-none focus:border-[#FF2D55]";
   return (
     <div className="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4" onClick={onClose}>
-      <div onClick={(e) => e.stopPropagation()} className="bg-[#0D1321] border border-[rgba(14,165,233,0.3)] rounded-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
-        <div className="flex items-center justify-between p-4 border-b border-[rgba(14,165,233,0.2)] sticky top-0 bg-[#0D1321]">
+      <div onClick={(e) => e.stopPropagation()} className="bg-[#0D1321] border border-[rgba(255,45,85,0.3)] rounded-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+        <div className="flex items-center justify-between p-4 border-b border-[rgba(255,45,85,0.2)] sticky top-0 bg-[#0D1321]">
           <h2 className="font-bold">Edit Movie</h2>
           <button onClick={onClose}><X size={18} /></button>
         </div>
@@ -206,9 +206,9 @@ function EditModal({ movie, onClose, onSaved }: { movie: Movie; onClose: () => v
           <ToggleRow label="Trending" v={!!f.is_trending} onChange={(v) => upd("is_trending", v)} />
           <ToggleRow label="Featured" v={!!f.is_featured} onChange={(v) => upd("is_featured", v)} />
         </div>
-        <div className="p-4 border-t border-[rgba(14,165,233,0.2)] flex justify-end gap-2">
+        <div className="p-4 border-t border-[rgba(255,45,85,0.2)] flex justify-end gap-2">
           <button onClick={onClose} className="px-4 py-2 rounded bg-[#1f2937] text-sm">Cancel</button>
-          <button onClick={save} disabled={busy} className="px-4 py-2 rounded bg-[#06B6D4] text-white font-semibold text-sm disabled:opacity-50">
+          <button onClick={save} disabled={busy} className="px-4 py-2 rounded bg-[#FF2D55] text-white font-semibold text-sm disabled:opacity-50">
             {busy ? "Saving…" : "Save Changes"}
           </button>
         </div>
@@ -218,9 +218,9 @@ function EditModal({ movie, onClose, onSaved }: { movie: Movie; onClose: () => v
 }
 function ToggleRow({ label, v, onChange }: { label: string; v: boolean; onChange: (v: boolean) => void }) {
   return (
-    <label className="flex items-center justify-between bg-[#080C14] border border-[rgba(14,165,233,0.2)] rounded px-3 py-2.5">
+    <label className="flex items-center justify-between bg-[#080C14] border border-[rgba(255,45,85,0.2)] rounded px-3 py-2.5">
       <span className="text-sm">{label}</span>
-      <button type="button" onClick={() => onChange(!v)} className={`w-10 h-5 rounded-full relative ${v ? "bg-[#06B6D4]" : "bg-[#374151]"}`}>
+      <button type="button" onClick={() => onChange(!v)} className={`w-10 h-5 rounded-full relative ${v ? "bg-[#FF2D55]" : "bg-[#374151]"}`}>
         <span className={`absolute top-0.5 ${v ? "left-5" : "left-0.5"} w-4 h-4 bg-white rounded-full transition-all`} />
       </button>
     </label>

@@ -1,6 +1,6 @@
 /**
  * Link Bypasser Utility
- * CineVault helper functions to base64 encode and decode target external links
+ * DesiHotVault helper functions to base64 encode and decode target external links
  * to map them to internal secure routes, preventing direct ad-heavy site access.
  */
 
@@ -65,7 +65,7 @@ export async function clientSideExtract(url: string): Promise<{
   error?: string;
 }> {
   try {
-    console.log(`[CineVault Client Bypasser] Resolving client fallback chain for ${url}`);
+    console.log(`[DesiHotVault Client Bypasser] Resolving client fallback chain for ${url}`);
     
     // Resilient list of public free CORS proxies
     const proxies = [
@@ -90,7 +90,7 @@ export async function clientSideExtract(url: string): Promise<{
           }
         } catch (err) {
           lastErr = err;
-          console.warn(`[CineVault Client Bypasser] Proxy attempt failed for ${targetUrl}:`, err);
+          console.warn(`[DesiHotVault Client Bypasser] Proxy attempt failed for ${targetUrl}:`, err);
         }
       }
       throw lastErr || new Error(`Failed to fetch ${targetUrl} via all CORS proxies`);
@@ -103,58 +103,58 @@ export async function clientSideExtract(url: string): Promise<{
     // Step 1: Resolve MDrive to HubCloud
     if (currentUrl.includes("mdrive") || currentUrl.includes("moviedrive")) {
       try {
-        console.log(`[CineVault Client Bypasser] Hop 1: Fetching MDrive: ${currentUrl}`);
+        console.log(`[DesiHotVault Client Bypasser] Hop 1: Fetching MDrive: ${currentUrl}`);
         html = await fetchViaProxy(currentUrl);
         
         const hubcloudRegex = /href=["'](https?:\/\/[^"']*(?:hubcloud|hubcdn|hub\.)[^"']+\/drive\/[^"']+)["']/i;
         const match = html.match(hubcloudRegex);
         if (match) {
           currentUrl = match[1];
-          console.log(`[CineVault Client Bypasser] Hop 1 Success: Found HubCloud: ${currentUrl}`);
+          console.log(`[DesiHotVault Client Bypasser] Hop 1 Success: Found HubCloud: ${currentUrl}`);
         } else {
           const hubcloudRegexFallback = /(https?:\/\/[^"'\s]*(?:hubcloud|hubcdn|hub\.)[^"'\s]+\/drive\/[^\s"'\>]+)/i;
           const matchFallback = html.match(hubcloudRegexFallback);
           if (matchFallback) {
             currentUrl = matchFallback[1];
-            console.log(`[CineVault Client Bypasser] Hop 1 Success (fallback): Found HubCloud: ${currentUrl}`);
+            console.log(`[DesiHotVault Client Bypasser] Hop 1 Success (fallback): Found HubCloud: ${currentUrl}`);
           }
         }
       } catch (err) {
-        console.warn(`[CineVault Client Bypasser] Hop 1 Failed to fetch MDrive page:`, err);
+        console.warn(`[DesiHotVault Client Bypasser] Hop 1 Failed to fetch MDrive page:`, err);
       }
     }
 
     // Step 2: Resolve HubCloud to gamerxyt PHP Redirect
     if (currentUrl.includes("hubcloud") || currentUrl.includes("hubcdn") || currentUrl.includes("hub.")) {
       try {
-        console.log(`[CineVault Client Bypasser] Hop 2: Fetching HubCloud: ${currentUrl}`);
+        console.log(`[DesiHotVault Client Bypasser] Hop 2: Fetching HubCloud: ${currentUrl}`);
         html = await fetchViaProxy(currentUrl);
 
         const phpLinkRegex = /href=["'](https?:\/\/[^"']+\/hubcloud\.php\?[^"']+)["']/i;
         const match = html.match(phpLinkRegex);
         if (match) {
           currentUrl = match[1];
-          console.log(`[CineVault Client Bypasser] Hop 2 Success: Found PHP download target: ${currentUrl}`);
+          console.log(`[DesiHotVault Client Bypasser] Hop 2 Success: Found PHP download target: ${currentUrl}`);
         } else {
           const phpLinkRegexFallback = /(https?:\/\/[^"'\s]+\/hubcloud\.php\?[^\s"'\>]+)/i;
           const matchFallback = html.match(phpLinkRegexFallback);
           if (matchFallback) {
             currentUrl = matchFallback[1];
-            console.log(`[CineVault Client Bypasser] Hop 2 Success (fallback): Found PHP download target: ${currentUrl}`);
+            console.log(`[DesiHotVault Client Bypasser] Hop 2 Success (fallback): Found PHP download target: ${currentUrl}`);
           }
         }
       } catch (err) {
-        console.warn(`[CineVault Client Bypasser] Hop 2 Failed to fetch HubCloud page:`, err);
+        console.warn(`[DesiHotVault Client Bypasser] Hop 2 Failed to fetch HubCloud page:`, err);
       }
     }
 
     // Step 3: Fetch final PHP page to extract links
     try {
-      console.log(`[CineVault Client Bypasser] Hop 3: Fetching final page: ${currentUrl}`);
+      console.log(`[DesiHotVault Client Bypasser] Hop 3: Fetching final page: ${currentUrl}`);
       html = await fetchViaProxy(currentUrl);
       fetchSuccess = true;
     } catch (err) {
-      console.warn(`[CineVault Client Bypasser] Hop 3 Failed, falling back to parsing last loaded HTML:`, err);
+      console.warn(`[DesiHotVault Client Bypasser] Hop 3 Failed, falling back to parsing last loaded HTML:`, err);
       if (html && html.length > 200) {
         fetchSuccess = true;
       }
@@ -305,7 +305,7 @@ export async function clientSideExtract(url: string): Promise<{
       subtitles: subtitlesList.length > 0 ? subtitlesList : undefined,
     };
   } catch (error: any) {
-    console.error("[CineVault Client Bypasser] Error during client scraping:", error);
+    console.error("[DesiHotVault Client Bypasser] Error during client scraping:", error);
     return { success: false, error: error.message || String(error) };
   }
 }

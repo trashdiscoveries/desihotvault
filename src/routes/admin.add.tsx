@@ -182,23 +182,23 @@ function AddMovie() {
       <h1 className="text-2xl font-bold mb-6">Add {isSeries ? "Web Series" : "Movie"}</h1>
 
       {/* Type toggle */}
-      <div className="inline-flex bg-[#0D1321] border border-[rgba(14,165,233,0.25)] rounded-lg p-1 mb-6">
+      <div className="inline-flex bg-[#0D1321] border border-[rgba(255,45,85,0.25)] rounded-lg p-1 mb-6">
         <button
           type="button"
           onClick={() => upd("type", "movie")}
-          className={`px-4 py-2 rounded-md text-sm font-semibold transition ${f.type === "movie" ? "bg-[#06B6D4] text-white" : "text-[#cbd5e1]"}`}
+          className={`px-4 py-2 rounded-md text-sm font-semibold transition ${f.type === "movie" ? "bg-[#FF2D55] text-white" : "text-[#cbd5e1]"}`}
         >🎬 Movie</button>
         <button
           type="button"
           onClick={() => upd("type", "series")}
-          className={`px-4 py-2 rounded-md text-sm font-semibold transition ${f.type === "series" ? "bg-[#06B6D4] text-white" : "text-[#cbd5e1]"}`}
+          className={`px-4 py-2 rounded-md text-sm font-semibold transition ${f.type === "series" ? "bg-[#FF2D55] text-white" : "text-[#cbd5e1]"}`}
         >📺 Web Series</button>
       </div>
 
       {/* TMDb search */}
       <div ref={dropRef} className="relative max-w-2xl mb-6">
-        <div className="flex items-center gap-2 bg-[#0D1321] border border-[rgba(14,165,233,0.3)] rounded-lg px-3">
-          <SearchIcon size={16} className="text-[#06B6D4]" />
+        <div className="flex items-center gap-2 bg-[#0D1321] border border-[rgba(255,45,85,0.3)] rounded-lg px-3">
+          <SearchIcon size={16} className="text-[#FF2D55]" />
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
@@ -209,7 +209,7 @@ function AddMovie() {
           {searching && <span className="text-xs text-[#64748B]">…</span>}
         </div>
         {openDrop && results.length > 0 && (
-          <div className="absolute z-30 left-0 right-0 mt-1 bg-[#111827] border border-[rgba(14,165,233,0.3)] rounded-lg shadow-xl max-h-96 overflow-y-auto">
+          <div className="absolute z-30 left-0 right-0 mt-1 bg-[#111827] border border-[rgba(255,45,85,0.3)] rounded-lg shadow-xl max-h-96 overflow-y-auto">
             {results.map((r) => {
               const title = r.title || r.name || "";
               const date = r.release_date || r.first_air_date || "";
@@ -218,7 +218,7 @@ function AddMovie() {
                   key={`${r.media_type}-${r.id}`}
                   type="button"
                   onClick={() => pickTmdb(r)}
-                  className="w-full flex items-center gap-3 p-2 hover:bg-[rgba(14,165,233,0.1)] text-left"
+                  className="w-full flex items-center gap-3 p-2 hover:bg-[rgba(255,45,85,0.1)] text-left"
                 >
                   {r.poster_path ? (
                     <img src={`https://image.tmdb.org/t/p/w92${r.poster_path}`} className="w-10 h-14 object-cover rounded" />
@@ -278,7 +278,7 @@ function AddMovie() {
             <div className="md:col-span-2">
               <div className="flex items-center justify-between mb-2">
                 <h3 className="text-sm font-bold text-[#F1F5F9] uppercase tracking-wider">Episodes</h3>
-                <button type="button" onClick={addEpisode} className="inline-flex items-center gap-1 bg-[#06B6D4] text-white px-3 py-1.5 rounded text-xs font-semibold">
+                <button type="button" onClick={addEpisode} className="inline-flex items-center gap-1 bg-[#FF2D55] text-white px-3 py-1.5 rounded text-xs font-semibold">
                   <Plus size={14} /> Add Episode
                 </button>
               </div>
@@ -287,7 +287,7 @@ function AddMovie() {
                   <p className="text-xs text-[#64748B]">No episodes yet. Click "Add Episode".</p>
                 )}
                 {(f.episode_links as EpisodeLink[]).map((ep, i) => (
-                  <div key={i} className="grid grid-cols-12 gap-2 items-center bg-[#0D1321] border border-[rgba(14,165,233,0.2)] rounded p-2">
+                  <div key={i} className="grid grid-cols-12 gap-2 items-center bg-[#0D1321] border border-[rgba(255,45,85,0.2)] rounded p-2">
                     <input type="number" value={ep.episode} onChange={(e) => updEp(i, "episode", e.target.value)} className={inputCls + " col-span-1"} />
                     <input placeholder="Title" value={ep.title || ""} onChange={(e) => updEp(i, "title", e.target.value)} className={inputCls + " col-span-3"} />
                     <input placeholder="480p" value={ep.link_480p || ""} onChange={(e) => updEp(i, "link_480p", e.target.value)} className={inputCls + " col-span-2"} />
@@ -304,7 +304,7 @@ function AddMovie() {
         <Toggle label="Trending" value={f.is_trending} onChange={(v) => upd("is_trending", v)} />
         <Toggle label="Featured" value={f.is_featured} onChange={(v) => upd("is_featured", v)} />
         <div className="md:col-span-2">
-          <button disabled={busy} className="bg-[#06B6D4] hover:opacity-90 disabled:opacity-50 text-white font-semibold px-6 py-2.5 rounded">
+          <button disabled={busy} className="bg-[#FF2D55] hover:opacity-90 disabled:opacity-50 text-white font-semibold px-6 py-2.5 rounded">
             {busy ? "Saving…" : `Add ${isSeries ? "Series" : "Movie"}`}
           </button>
         </div>
@@ -313,7 +313,7 @@ function AddMovie() {
   );
 }
 
-const inputCls = "w-full bg-[#080C14] border border-[rgba(14,165,233,0.25)] rounded px-3 py-2 text-sm outline-none focus:border-[#06B6D4]";
+const inputCls = "w-full bg-[#080C14] border border-[rgba(255,45,85,0.25)] rounded px-3 py-2 text-sm outline-none focus:border-[#FF2D55]";
 function Field({ label, children, wide }: any) {
   return <label className={`text-xs text-[#64748B] block ${wide ? "md:col-span-2" : ""}`}><span className="block mb-1 uppercase tracking-wider">{label}</span>{children}</label>;
 }
@@ -329,9 +329,9 @@ function Select({ value, onChange, options }: { value: string; onChange: (v: str
 }
 function Toggle({ label, value, onChange }: { label: string; value: boolean; onChange: (v: boolean) => void }) {
   return (
-    <label className="flex items-center justify-between bg-[#0D1321] border border-[rgba(14,165,233,0.2)] rounded px-3 py-2.5 cursor-pointer">
+    <label className="flex items-center justify-between bg-[#0D1321] border border-[rgba(255,45,85,0.2)] rounded px-3 py-2.5 cursor-pointer">
       <span className="text-sm">{label}</span>
-      <button type="button" onClick={() => onChange(!value)} className={`w-10 h-5 rounded-full transition relative ${value ? "bg-[#06B6D4]" : "bg-[#374151]"}`}>
+      <button type="button" onClick={() => onChange(!value)} className={`w-10 h-5 rounded-full transition relative ${value ? "bg-[#FF2D55]" : "bg-[#374151]"}`}>
         <span className={`absolute top-0.5 ${value ? "left-5" : "left-0.5"} w-4 h-4 bg-white rounded-full transition-all`} />
       </button>
     </label>

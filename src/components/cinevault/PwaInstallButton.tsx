@@ -15,7 +15,8 @@ export function PwaInstallButton({ label }: { label: string }) {
   return (
     <button
       onClick={promptInstall}
-      className="inline-flex items-center gap-2 rounded-full bg-[#06B6D4] px-4 py-2 text-sm font-semibold text-[#0f172a] transition hover:bg-[#0ea5e9]"
+      className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition"
+      style={{ background: 'var(--accent)', color: 'var(--primary-foreground)' }}
     >
       <Download size={16} />
       {label}

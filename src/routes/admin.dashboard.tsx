@@ -39,9 +39,9 @@ function Dashboard() {
 }
 function Card({ label, value }: { label: string; value: number }) {
   return (
-    <div className="bg-[#0D1321] border border-[rgba(14,165,233,0.2)] rounded-lg p-5">
+    <div className="bg-[#0D1321] border border-[rgba(255,45,85,0.2)] rounded-lg p-5">
       <p className="text-xs uppercase tracking-wider text-[#64748B]">{label}</p>
-      <p className="text-3xl font-extrabold text-[#06B6D4] mt-2">{value}</p>
+      <p className="text-3xl font-extrabold text-[#FF2D55] mt-2">{value}</p>
     </div>
   );
 }

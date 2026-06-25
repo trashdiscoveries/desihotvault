@@ -7,7 +7,7 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
 
 async function main() {
   const { data: movies, error } = await supabase
-    .from('movies')
+    .from('adult_series')
     .select('id, title, year')
     .ilike('title', '%Good Luck Chuck%');
   
