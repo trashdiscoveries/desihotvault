@@ -1,7 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { Star, Download } from "lucide-react";
-import { SiteShell, MovieCard, showToast, cleanTitle, titlePosterDataUrl, type Movie, type EpisodeLink } from "@/components/cinevault";
+import { DEFAULT_CATALOG_SEARCH, SiteShell, MovieCard, showToast, cleanTitle, titlePosterDataUrl, type Movie, type EpisodeLink } from "@/components/cinevault";
 import { fetchMovieById, fetchMovies } from "@/lib/api/server.movies";
 import { getBypassedUrl } from "@/utils/linkBypasser";
 
@@ -77,7 +77,7 @@ function MovieDetail() {
         <div className="p-10 text-center">
           {fetchError && <div className="mb-4 text-red-400">Error: {fetchError}</div>}
           <h1 className="text-2xl font-bold mb-2" style={{ color: 'var(--foreground)' }}>Movie not found</h1>
-          <Link to="/" search={{}} style={{ color: 'var(--accent)' }}>← Back to home</Link>
+          <Link to="/" search={DEFAULT_CATALOG_SEARCH} style={{ color: 'var(--accent)' }}>← Back to home</Link>
         </div>
       </SiteShell>
     );

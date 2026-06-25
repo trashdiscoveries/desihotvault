@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Download, AlertCircle } from "lucide-react";
-import { SiteShell, cleanTitle, titlePosterDataUrl, showToast, type Movie } from "@/components/cinevault";
+import { DEFAULT_CATALOG_SEARCH, SiteShell, cleanTitle, titlePosterDataUrl, showToast, type Movie } from "@/components/cinevault";
 import { fetchMovieById } from "@/lib/api/server.movies";
 import { getBypassedUrl } from "@/utils/linkBypasser";
 
@@ -109,7 +109,7 @@ function DownloadPage() {
             <AlertCircle size={48} className="text-red-500 mx-auto mb-4" />
             <h1 className="text-2xl font-bold text-[#F1F5F9] mb-2">Movie Not Found</h1>
             <p className="text-[#64748B] mb-6">The movie you're looking for doesn't exist.</p>
-            <Link to="/" search={{}} className="inline-flex items-center gap-2 px-6 py-2 bg-rose-500 hover:bg-rose-600 text-white rounded-lg font-semibold transition">
+            <Link to="/" search={DEFAULT_CATALOG_SEARCH} className="inline-flex items-center gap-2 px-6 py-2 bg-rose-500 hover:bg-rose-600 text-white rounded-lg font-semibold transition">
               ← Back to Home
             </Link>
           </div>

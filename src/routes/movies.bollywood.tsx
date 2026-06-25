@@ -68,7 +68,7 @@ function BollywoodPage() {
         {totalPages > 1 && (
           <div className="mt-8 flex justify-center items-center gap-2 flex-wrap">
             <button
-              onClick={() => navigate({ to: "/movies/bollywood", search: { page: Math.max(1, page - 1), filter: undefined, search: undefined, sort: undefined } })}
+              onClick={() => navigate({ to: "/movies/bollywood", search: { page: Math.max(1, page - 1), filter: undefined, search: undefined, sort: undefined, genres: undefined, years: undefined } })}
               disabled={page === 1}
               className={`p-2 rounded ${page === 1 ? "text-[#64748B] cursor-not-allowed" : "text-[#F1F5F9]"}`}
             >
@@ -76,7 +76,7 @@ function BollywoodPage() {
             </button>
             <div className="text-sm text-[#F1F5F9]">Page {page} of {totalPages}</div>
             <button
-              onClick={() => navigate({ to: "/movies/bollywood", search: { page: Math.min(totalPages, page + 1), filter: undefined, search: undefined, sort: undefined } })}
+              onClick={() => navigate({ to: "/movies/bollywood", search: { page: Math.min(totalPages, page + 1), filter: undefined, search: undefined, sort: undefined, genres: undefined, years: undefined } })}
               disabled={page === totalPages}
               className={`p-2 rounded ${page === totalPages ? "text-[#64748B] cursor-not-allowed" : "text-[#F1F5F9]"}`}
             >

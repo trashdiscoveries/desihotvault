@@ -161,7 +161,12 @@ export const getFilterCounts = createServerFn({ method: "POST" })
   });
 
 export const fetchMovies = createServerFn({ method: "POST" })
-  .validator(fetchMoviesInput)
+  .validator(z.object({
+    mode: z.enum(["all", "trending", "featured", "search"]).optional().default("all"),
+    q: z.string().optional(),
+    limit: z.number().int().positive().optional().default(1000),
+    offset: z.number().int().min(0).optional().default(0),
+  }))
   .handler(async ({ data }) => {
     const mode = data.mode || "all";
     const limit = data.limit || 1000;

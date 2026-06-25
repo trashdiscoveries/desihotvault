@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState, useRef } from "react";
 import { Download, ShieldCheck, Copy, AlertCircle, Home, Play, Info, Check, RefreshCw, Settings, Captions } from "lucide-react";
-import { SiteShell, showToast } from "@/components/cinevault";
+import { DEFAULT_CATALOG_SEARCH, SiteShell, showToast } from "@/components/cinevault";
 import { decodeUrl, clientSideExtract } from "@/utils/linkBypasser";
 import { extractDirectLink } from "@/lib/api/server.movies";
 
@@ -299,7 +299,7 @@ function DownloadStreamPage() {
           <div className="mb-6 flex justify-between items-center">
             <Link
               to="/"
-              search={{}}
+              search={DEFAULT_CATALOG_SEARCH}
               className="text-sm text-rose-300 hover:text-rose-200 font-semibold transition flex items-center gap-1.5"
             >
               ← Back to DesiHotVault Home
@@ -321,7 +321,7 @@ function DownloadStreamPage() {
               </p>
               <Link
                 to="/"
-                search={{}}
+                search={DEFAULT_CATALOG_SEARCH}
                 className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-rose-500 to-rose-400 hover:from-rose-600 hover:to-rose-500 text-white rounded-lg font-semibold shadow-lg hover:scale-105 transition duration-300"
                 style={{ boxShadow: "0 0 20px rgba(255, 45, 85, 0.25)" }}
               >

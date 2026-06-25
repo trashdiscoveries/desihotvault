@@ -113,8 +113,31 @@ export function MovieCardSkeleton({ className = "" }: { className?: string }) {
 }
 
 /* ---------------- Navbar ---------------- */
+export type CatalogSearchParams = {
+  view: string | undefined;
+  page: number;
+  category: string | undefined;
+  platform: string | undefined;
+  type: string | undefined;
+  search: string | undefined;
+  sort: string | undefined;
+  genres: string | undefined;
+  years: string | undefined;
+};
+
 const NAV_PLATFORMS = ["Ullu", "Kooku", "Voovi", "Primeplay", "Neonx", "Hunters", "Rabbit Movies", "PrimeShots"];
 const NAV_GENRE = ["Action", "Romance", "Horror", "Comedy", "Drama", "Thriller", "Crime", "Sci-Fi", "Animation", "Documentary"];
+export const DEFAULT_CATALOG_SEARCH: CatalogSearchParams = {
+  view: "catalog",
+  page: 1,
+  category: undefined,
+  platform: undefined,
+  type: undefined,
+  search: undefined,
+  sort: undefined,
+  genres: undefined,
+  years: undefined,
+};
 
 export function Navbar({ onOpenSearch }: { onOpenSearch: () => void }) {
   const [drawer, setDrawer] = useState(false);
@@ -125,13 +148,13 @@ export function Navbar({ onOpenSearch }: { onOpenSearch: () => void }) {
         style={{ background: "rgba(8,12,20,0.97)", backdropFilter: "blur(12px)", borderColor: "rgba(255,45,85,0.15)" }}
       >
         <button className="md:hidden mr-3 text-[var(--foreground)]" onClick={() => setDrawer(true)} aria-label="menu"><Menu size={22} /></button>
-        <Link to="/" search={(prev) => ({ ...prev, view: "catalog" })} className="flex items-center gap-2 font-extrabold text-lg">
+        <Link to="/" search={DEFAULT_CATALOG_SEARCH} className="flex items-center gap-2 font-extrabold text-lg">
           <Play size={18} className="text-[#FF2D55]" fill="currentColor" />
           <span className="text-white">DesiHot</span><span className="text-[#FF2D55]">Vault</span>
         </Link>
         <nav className="hidden md:flex items-center gap-1 ml-8 text-sm">
           <NavDrop label="Platforms" items={NAV_PLATFORMS} />
-          <NavLink to="/" search={(prev) => ({ ...prev, view: "catalog", page: 1, type: "series" })}>Web-Series</NavLink>
+          <NavLink to="/" search={{ ...DEFAULT_CATALOG_SEARCH, type: "series" }}>Web-Series</NavLink>
           <NavDrop label="Genre" items={NAV_GENRE} />
         </nav>
         <div className="ml-auto flex items-center gap-3">
@@ -150,7 +173,7 @@ export function Navbar({ onOpenSearch }: { onOpenSearch: () => void }) {
             <DrawerGroup title="Platforms" items={NAV_PLATFORMS} category="platforms" />
             <DrawerGroup title="Genre" items={NAV_GENRE} category="genre" />
             <div className="mt-4 space-y-2 text-sm">
-              <Link to="/" search={(prev) => ({ ...prev, view: "catalog", page: 1, type: "series" })} className="block text-[var(--foreground)] hover:text-[var(--accent)]">Web-Series</Link>
+              <Link to="/" search={{ ...DEFAULT_CATALOG_SEARCH, type: "series" }} className="block text-[var(--foreground)] hover:text-[var(--accent)]">Web-Series</Link>
             </div>
           </aside>
         </div>
@@ -193,7 +216,7 @@ function NavDrop({ label, items }: { label: string; items: string[] }) {
                 <Link
                   key={it}
                   to="/"
-                  search={(prev) => ({ ...prev, view: "catalog", genres: it, page: 1 })}
+                  search={{ ...DEFAULT_CATALOG_SEARCH, genres: it }}
                   className="block px-4 py-1.5 text-sm text-[#F1F5F9] hover:bg-[rgba(255,45,85,0.15)] hover:text-[#FF2D55]"
                 >
                   {it}
@@ -204,7 +227,7 @@ function NavDrop({ label, items }: { label: string; items: string[] }) {
               <Link
                 key={it}
                 to="/"
-                search={{ view: "catalog", platform: it.toLowerCase(), page: 1 }}
+                search={{ ...DEFAULT_CATALOG_SEARCH, platform: it.toLowerCase() }}
                 className="block px-4 py-1.5 text-sm text-[#F1F5F9] hover:bg-[rgba(255,45,85,0.15)] hover:text-[#FF2D55]"
               >
                 {it}
@@ -231,7 +254,7 @@ function DrawerGroup({ title, items, category = "" }: { title: string; items: st
                 <Link
                   key={i}
                   to="/"
-                  search={{ view: "catalog", genres: i, page: 1 }}
+                  search={{ ...DEFAULT_CATALOG_SEARCH, genres: i }}
                   className="block text-xs text-[#F1F5F9] hover:text-[#FF2D55]"
                 >
                   {i}
@@ -242,7 +265,7 @@ function DrawerGroup({ title, items, category = "" }: { title: string; items: st
               <Link
                 key={i}
                 to="/"
-                search={{ view: "catalog", platform: i.toLowerCase(), page: 1 }}
+                search={{ ...DEFAULT_CATALOG_SEARCH, platform: i.toLowerCase() }}
                 className="block text-xs text-[#F1F5F9] hover:text-[#FF2D55]"
               >
                 {i}
@@ -271,7 +294,7 @@ export function MobileBottomNav({ onOpenSearch }: { onOpenSearch: () => void }) 
 }
 function BItem({ icon, label, to }: { icon: React.ReactNode; label: string; to: string }) {
   return (
-    <Link to={to} className="flex flex-col items-center text-[#F1F5F9] hover:text-[#FF2D55] text-[10px] [&.active]:text-[#FF2D55]" activeProps={{ className: "active" }}>
+    <Link to={to} search={to === "/" ? DEFAULT_CATALOG_SEARCH : undefined} className="flex flex-col items-center text-[#F1F5F9] hover:text-[#FF2D55] text-[10px] [&.active]:text-[#FF2D55]" activeProps={{ className: "active" }}>
       {icon}<span>{label}</span>
     </Link>
   );
@@ -479,13 +502,13 @@ export function Footer() {
             <span className="text-white">DesiHot</span><span className="text-[#FF2D55]">Vault</span>
           </div>
           <div className="flex gap-2 mb-3">
-            <Link to="/" className="text-[#FF2D55] hover:text-[#B91C1C] font-semibold text-xs">Home</Link>
+            <Link to="/" search={DEFAULT_CATALOG_SEARCH} className="text-[#FF2D55] hover:text-[#B91C1C] font-semibold text-xs">Home</Link>
             <span className="text-[#64748B]">·</span>
-            <Link to="/" search={{ view: "catalog", page: 1, type: "series" }} className="text-[#FF2D55] hover:text-[#B91C1C] font-semibold text-xs">Web Series</Link>
+            <Link to="/" search={{ ...DEFAULT_CATALOG_SEARCH, type: "series" }} className="text-[#FF2D55] hover:text-[#B91C1C] font-semibold text-xs">Web Series</Link>
             <span className="text-[#64748B]">·</span>
-            <Link to="/" search={{ view: "catalog", page: 1, platform: "Ullu" }} className="text-[#FF2D55] hover:text-[#B91C1C] font-semibold text-xs">Ullu</Link>
+            <Link to="/" search={{ ...DEFAULT_CATALOG_SEARCH, platform: "Ullu" }} className="text-[#FF2D55] hover:text-[#B91C1C] font-semibold text-xs">Ullu</Link>
             <span className="text-[#64748B]">·</span>
-            <Link to="/" search={{ view: "catalog", page: 1, platform: "Kooku" }} className="text-[#FF2D55] hover:text-[#B91C1C] font-semibold text-xs">Kooku</Link>
+            <Link to="/" search={{ ...DEFAULT_CATALOG_SEARCH, platform: "Kooku" }} className="text-[#FF2D55] hover:text-[#B91C1C] font-semibold text-xs">Kooku</Link>
           </div>
           <a href="https://t.me/desihotvault" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 bg-[#FF2D55] text-white px-3 py-1.5 rounded text-xs font-semibold hover:bg-[#B91C1C]">
             <Send size={14} /> Join Telegram
@@ -494,34 +517,34 @@ export function Footer() {
         <div>
           <h4 className="text-[#F1F5F9] font-semibold mb-3">Quick Links</h4>
           <ul className="space-y-1.5 text-[#64748B]">
-            <li><Link to="/" className="hover:text-[#FF2D55]">Home</Link></li>
-            <li><Link to="/movies" className="hover:text-[#FF2D55]">Movies</Link></li>
-            <li><Link to="/series" className="hover:text-[#FF2D55]">Web Series</Link></li>
-            <li><Link to="/" search={{ view: "catalog", page: 1 }} className="hover:text-[#FF2D55]">Catalog</Link></li>
-            <li><Link to="/" search={{ view: "catalog", page: 1, type: "series" }} className="hover:text-[#FF2D55]">Web Series</Link></li>
-            <li><Link to="/" search={{ view: "catalog", page: 1, platform: "Ullu" }} className="hover:text-[#FF2D55]">Ullu</Link></li>
-            <li><Link to="/" search={{ view: "catalog", page: 1, platform: "Kooku" }} className="hover:text-[#FF2D55]">Kooku</Link></li>
-            <li><Link to="/" search={{ view: "catalog", page: 1, platform: "Primeplay" }} className="hover:text-[#FF2D55]">Primeplay</Link></li>
+            <li><Link to="/" search={DEFAULT_CATALOG_SEARCH} className="hover:text-[#FF2D55]">Home</Link></li>
+            <li><Link to="/" search={DEFAULT_CATALOG_SEARCH} className="hover:text-[#FF2D55]">Movies</Link></li>
+            <li><Link to="/" search={{ ...DEFAULT_CATALOG_SEARCH, type: "series" }} className="hover:text-[#FF2D55]">Web Series</Link></li>
+            <li><Link to="/" search={DEFAULT_CATALOG_SEARCH} className="hover:text-[#FF2D55]">Catalog</Link></li>
+            <li><Link to="/" search={{ ...DEFAULT_CATALOG_SEARCH, type: "series" }} className="hover:text-[#FF2D55]">Web Series</Link></li>
+            <li><Link to="/" search={{ ...DEFAULT_CATALOG_SEARCH, platform: "Ullu" }} className="hover:text-[#FF2D55]">Ullu</Link></li>
+            <li><Link to="/" search={{ ...DEFAULT_CATALOG_SEARCH, platform: "Kooku" }} className="hover:text-[#FF2D55]">Kooku</Link></li>
+            <li><Link to="/" search={{ ...DEFAULT_CATALOG_SEARCH, platform: "Primeplay" }} className="hover:text-[#FF2D55]">Primeplay</Link></li>
           </ul>
         </div>
         <div>
           <h4 className="text-[#F1F5F9] font-semibold mb-3">Platforms</h4>
           <ul className="space-y-1.5 text-[#64748B]">
-            <li><Link to="/" search={{ view: "catalog", page: 1, platform: "Neonx" }} className="hover:text-[#FF2D55]">Neonx</Link></li>
-            <li><Link to="/" search={{ view: "catalog", page: 1, platform: "Hunters" }} className="hover:text-[#FF2D55]">Hunters</Link></li>
-            <li><Link to="/" search={{ view: "catalog", page: 1, platform: "Rabbit Movies" }} className="hover:text-[#FF2D55]">Rabbit Movies</Link></li>
-            <li><Link to="/" search={{ view: "catalog", page: 1, platform: "PrimeShots" }} className="hover:text-[#FF2D55]">PrimeShots</Link></li>
-            <li><Link to="/" search={{ view: "catalog", page: 1 }} className="hover:text-[#FF2D55]">Catalog</Link></li>
+            <li><Link to="/" search={{ ...DEFAULT_CATALOG_SEARCH, platform: "Neonx" }} className="hover:text-[#FF2D55]">Neonx</Link></li>
+            <li><Link to="/" search={{ ...DEFAULT_CATALOG_SEARCH, platform: "Hunters" }} className="hover:text-[#FF2D55]">Hunters</Link></li>
+            <li><Link to="/" search={{ ...DEFAULT_CATALOG_SEARCH, platform: "Rabbit Movies" }} className="hover:text-[#FF2D55]">Rabbit Movies</Link></li>
+            <li><Link to="/" search={{ ...DEFAULT_CATALOG_SEARCH, platform: "PrimeShots" }} className="hover:text-[#FF2D55]">PrimeShots</Link></li>
+            <li><Link to="/" search={DEFAULT_CATALOG_SEARCH} className="hover:text-[#FF2D55]">Catalog</Link></li>
           </ul>
         </div>
       </div>
       <div className="max-w-6xl mx-auto mt-8 pt-4 border-t border-[rgba(255,45,85,0.15)]">
         <div className="flex flex-wrap justify-center gap-4 mb-4 text-xs">
-          <Link to="/about-us" className="text-[#64748B] hover:text-[#FF2D55] transition">About Us</Link>
+          <Link to="/about-us" search={DEFAULT_CATALOG_SEARCH} className="text-[#64748B] hover:text-[#FF2D55] transition">About Us</Link>
           <span className="text-[#64748B]">·</span>
-          <Link to="/privacy-policy" className="text-[#64748B] hover:text-[#FF2D55] transition">Privacy Policy</Link>
+          <Link to="/privacy-policy" search={DEFAULT_CATALOG_SEARCH} className="text-[#64748B] hover:text-[#FF2D55] transition">Privacy Policy</Link>
           <span className="text-[#64748B]">·</span>
-          <Link to="/contact-us" className="text-[#64748B] hover:text-[#FF2D55] transition">Contact Us</Link>
+          <Link to="/contact-us" search={DEFAULT_CATALOG_SEARCH} className="text-[#64748B] hover:text-[#FF2D55] transition">Contact Us</Link>
         </div>
         <div className="text-xs text-[#64748B] text-center space-y-2">
           <div>

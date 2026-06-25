@@ -19,7 +19,7 @@ export const Route = createFileRoute("/")({
     ],
   }),
   validateSearch: (search: Record<string, unknown>) => ({
-    view: (search.view as string) || undefined,
+    view: (search.view as string) || "catalog",
     page: Number(search.page) || 1,
     category: (search.category as string) || undefined, // handles '4k', 'fhd'
     platform: (search.platform as string) || undefined, // handles 'ullu', 'kooku', 'voovi', 'primeplay', 'neonx', 'hunters', 'rabbit movies', 'primeshots'
@@ -543,10 +543,11 @@ function Home() {
     setSearchInput("");
     navigate({
       to: "/",
-      search: {
+      search: (prev) => ({
+        ...prev,
         view: "catalog",
         page: 1,
-      },
+      }),
     });
   };
 

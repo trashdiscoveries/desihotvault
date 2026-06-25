@@ -1,7 +1,7 @@
 import { Link, Outlet, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { LayoutDashboard, PlusCircle, Film, Flame, Sparkles, LogOut } from "lucide-react";
-import { ToastHost } from "@/components/cinevault";
+import { DEFAULT_CATALOG_SEARCH, ToastHost } from "@/components/cinevault";
 import { publicClient } from "@/lib/supabase";
 import { signOutAdmin } from "@/lib/auth";
 import { checkAdminAccess } from "@/lib/api/admin.functions";
@@ -66,7 +66,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         <button aria-label="Open menu" onClick={() => setSidebarOpen(true)} className="p-2 rounded bg-transparent" style={{ color: 'var(--accent)' }}>
           ☰
         </button>
-        <Link to="/" className="font-extrabold text-lg">
+        <Link to="/" search={DEFAULT_CATALOG_SEARCH} className="font-extrabold text-lg">
           <span style={{ color: 'var(--foreground)' }}>Cine</span><span style={{ color: 'var(--accent)' }}>Vault</span>
           <span className="ml-2 text-[10px] uppercase tracking-wider" style={{ color: 'var(--muted-foreground)' }}>admin</span>
         </Link>
@@ -76,7 +76,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       <div className="flex flex-col md:flex-row min-h-[calc(100vh-52px)]">
         {/* Desktop sidebar */}
         <aside className="w-60 shrink-0 p-5 hidden md:flex flex-col" style={{ background: 'var(--card)', borderRight: '1px solid var(--border)' }}>
-          <Link to="/" className="font-extrabold text-lg mb-8">
+          <Link to="/" search={DEFAULT_CATALOG_SEARCH} className="font-extrabold text-lg mb-8">
             <span style={{ color: 'var(--foreground)' }}>Cine</span><span style={{ color: 'var(--accent)' }}>Vault</span>
             <span className="ml-2 text-[10px] uppercase tracking-wider" style={{ color: 'var(--muted-foreground)' }}>admin</span>
           </Link>
@@ -125,7 +125,7 @@ function MobileSidebar({ open, onClose, items, path }: { open: boolean; onClose:
       <div onClick={onClose} className={`absolute inset-0 bg-black/40 ${open ? 'opacity-100' : 'opacity-0'} transition-opacity`} />
       <div className={`absolute left-0 top-0 bottom-0 w-64 p-5 transform ${open ? 'translate-x-0' : '-translate-x-full'} transition-transform`} style={{ background: 'var(--card)', borderRight: '1px solid var(--border)' }}>
         <div className="flex items-center justify-between mb-6">
-          <Link to="/" className="font-extrabold text-lg">
+          <Link to="/" search={DEFAULT_CATALOG_SEARCH} className="font-extrabold text-lg">
             <span style={{ color: 'var(--foreground)' }}>Cine</span><span style={{ color: 'var(--accent)' }}>Vault</span>
             <span className="ml-2 text-[10px] uppercase tracking-wider" style={{ color: 'var(--muted-foreground)' }}>admin</span>
           </Link>
