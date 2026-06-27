@@ -5,7 +5,7 @@ import {
   Download, Info, Home, Flame, Film, MoreHorizontal, Play, Star,
 } from "lucide-react";
 import { publicClient, qualityColor, FALLBACK_MOVIES, FEATURED_FALLBACK, cleanTitle, type Movie, type EpisodeLink } from "@/lib/supabase";
-import { fetchMovies, fetchFeaturedOrLatest, fetchTrendingOrTopRated } from "@/lib/api/server.movies";
+import { fetchMovies, fetchFeaturedOrLatest, fetchTrendingOrTopRated, getAvailableFilters } from "@/lib/api/server.movies";
 
 /* ---------------- Toast ---------------- */
 type ToastMsg = { id: number; text: string };
@@ -125,8 +125,8 @@ export type CatalogSearchParams = {
   years: string | undefined;
 };
 
-const NAV_PLATFORMS = ["Ullu", "Kooku", "Voovi", "Primeplay", "Neonx", "Hunters", "Rabbit Movies", "PrimeShots"];
-const NAV_GENRE = ["Action", "Romance", "Horror", "Comedy", "Drama", "Thriller", "Crime", "Sci-Fi", "Animation", "Documentary"];
+const NAV_PLATFORMS = ["Ullu", "Kooku", "Voovi", "Primeplay", "Neonx", "Hunters", "Rabbit Movies", "PrimeShots", "JAV"];
+const FALLBACK_GENRES = ["Action", "Romance", "Horror", "Comedy", "Drama", "Thriller", "Crime", "Sci-Fi", "Animation", "Documentary"];
 export const DEFAULT_CATALOG_SEARCH: CatalogSearchParams = {
   view: "catalog",
   page: 1,
@@ -141,6 +141,20 @@ export const DEFAULT_CATALOG_SEARCH: CatalogSearchParams = {
 
 export function Navbar({ onOpenSearch }: { onOpenSearch: () => void }) {
   const [drawer, setDrawer] = useState(false);
+  const [navGenres, setNavGenres] = useState<string[]>(FALLBACK_GENRES);
+  const [navYears, setNavYears] = useState<number[]>([]);
+
+  useEffect(() => {
+    (async () => {
+      try {
+        const res = await getAvailableFilters({ data: {} });
+        if (res?.genres && res.genres.length) setNavGenres(res.genres);
+        if (res?.years && res.years.length) setNavYears(res.years);
+      } catch (err) {
+        // ignore, keep fallbacks
+      }
+    })();
+  }, []);
   return (
     <>
       <header
@@ -155,7 +169,7 @@ export function Navbar({ onOpenSearch }: { onOpenSearch: () => void }) {
         <nav className="hidden md:flex items-center gap-1 ml-8 text-sm">
           <NavDrop label="Platforms" items={NAV_PLATFORMS} />
           <NavLink to="/" search={{ ...DEFAULT_CATALOG_SEARCH, type: "series" }}>Web-Series</NavLink>
-          <NavDrop label="Genre" items={NAV_GENRE} />
+          <NavDrop label="Genre" items={navGenres} />
         </nav>
         <div className="ml-auto flex items-center gap-3">
           <button onClick={onOpenSearch} className="text-[var(--foreground)] hover:text-[var(--accent)]" aria-label="search"><Search size={20} /></button>
@@ -171,7 +185,10 @@ export function Navbar({ onOpenSearch }: { onOpenSearch: () => void }) {
               <button onClick={() => setDrawer(false)}><X size={20} /></button>
             </div>
             <DrawerGroup title="Platforms" items={NAV_PLATFORMS} category="platforms" />
-            <DrawerGroup title="Genre" items={NAV_GENRE} category="genre" />
+            <DrawerGroup title="Genre" items={navGenres} category="genre" />
+            {navYears.length > 0 && (
+              <DrawerGroup title="Release Year" items={navYears.map(String)} category="year" />
+            )}
             <div className="mt-4 space-y-2 text-sm">
               <Link to="/" search={{ ...DEFAULT_CATALOG_SEARCH, type: "series" }} className="block text-[var(--foreground)] hover:text-[var(--accent)]">Web-Series</Link>
             </div>
@@ -255,6 +272,18 @@ function DrawerGroup({ title, items, category = "" }: { title: string; items: st
                   key={i}
                   to="/"
                   search={{ ...DEFAULT_CATALOG_SEARCH, genres: i }}
+                  className="block text-xs text-[#F1F5F9] hover:text-[#FF2D55]"
+                >
+                  {i}
+                </Link>
+              );
+            }
+            if (category === "year") {
+              return (
+                <Link
+                  key={i}
+                  to="/"
+                  search={{ ...DEFAULT_CATALOG_SEARCH, years: i }}
                   className="block text-xs text-[#F1F5F9] hover:text-[#FF2D55]"
                 >
                   {i}
@@ -391,12 +420,24 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
 
 /* ---------------- Hero Slider ---------------- */
 export function HeroSlider() {
-  const [slides, setSlides] = useState<Partial<Movie>[]>(FEATURED_FALLBACK);
+  const [slides, setSlides] = useState<Partial<Movie>[]>([]);
+  const [loadingSlides, setLoadingSlides] = useState(true);
   const [i, setI] = useState(0);
   useEffect(() => {
     (async () => {
-      const res = await fetchFeaturedOrLatest({ data: { limit: 8 } });
-      if (res?.movies && res.movies.length) setSlides(res.movies as Movie[]);
+      try {
+        const res = await fetchFeaturedOrLatest({ data: { limit: 8 } });
+        if (res?.movies && res.movies.length) {
+          setSlides(res.movies as Movie[]);
+        } else {
+          // fallback to the coded FEATURED_FALLBACK only if DB is empty or fails
+          setSlides(FEATURED_FALLBACK);
+        }
+      } catch (err) {
+        setSlides(FEATURED_FALLBACK);
+      } finally {
+        setLoadingSlides(false);
+      }
     })();
   }, []);
   useEffect(() => {
@@ -405,6 +446,13 @@ export function HeroSlider() {
   }, [slides.length]);
   const s = slides[i] || {};
   const bg = s.banner || `https://picsum.photos/seed/heroX${i}/1200/500`;
+  if (loadingSlides && slides.length === 0) {
+    return (
+      <section className="relative w-full overflow-hidden" style={{ height: "min(480px, 56vw)", minHeight: 260 }}>
+        <div className="flex items-center justify-center h-full text-[#64748B]">Loading featured…</div>
+      </section>
+    );
+  }
   return (
     <section className="relative w-full overflow-hidden" style={{ height: "min(480px, 56vw)", minHeight: 260 }}>
       {slides.map((sl, idx) => (
@@ -463,7 +511,7 @@ export function TrendingSection({ movies, loading }: { movies: Movie[]; loading:
 }
 
 /* ---------------- Filter Tabs ---------------- */
-export const FILTERS = ["All", "New Releases", "4K", "Netflix", "Amazon", "Anime", "Bollywood", "Hollywood", "Series"];
+export const FILTERS = ["All", "New Releases", "4K", "Netflix", "Amazon", "Anime", "Bollywood", "Hollywood", "Series", "English"];
 export function FilterTabs({ active, onChange }: { active: string; onChange: (v: string) => void }) {
   return (
     <div className="px-4 md:px-8 flex gap-2 overflow-x-auto no-scrollbar pb-1">

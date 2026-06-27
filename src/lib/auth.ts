@@ -6,6 +6,9 @@ export async function getAdminAccessToken(): Promise<string | null> {
 }
 
 export async function signOutAdmin() {
+  if (typeof window !== "undefined" && import.meta.env.DEV) {
+    window.localStorage.removeItem("desihotvault-admin-bypass");
+  }
   await publicClient.auth.signOut();
 }
 

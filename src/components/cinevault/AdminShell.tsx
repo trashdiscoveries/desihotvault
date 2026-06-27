@@ -15,20 +15,35 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const validateAdminAccess = async () => {
-    const { data } = await publicClient.auth.getSession();
-    const token = data.session?.access_token;
-    if (!token) {
-      nav({ to: "/admin" });
-      return;
-    }
-
+    // DEV-only local bypass: allows using a local flag to access admin without Supabase auth
     try {
-      await checkAdminAccess({ data: { accessToken: token } });
-      setOk(true);
-    } catch {
-      await signOutAdmin();
-      nav({ to: "/admin" });
-    } finally {
+      if (import.meta.env.DEV) {
+        const bypass = typeof window !== 'undefined' ? localStorage.getItem('desihotvault-admin-bypass') : null;
+        if (bypass === 'true') {
+          setOk(true);
+          setLoading(false);
+          return;
+        }
+      }
+
+      const { data } = await publicClient.auth.getSession();
+      const token = data.session?.access_token;
+      if (!token) {
+        nav({ to: "/admin" });
+        return;
+      }
+
+      try {
+        await checkAdminAccess({ data: { accessToken: token } });
+        setOk(true);
+      } catch {
+        await signOutAdmin();
+        nav({ to: "/admin" });
+      } finally {
+        setLoading(false);
+      }
+    } catch (err) {
+      console.error('validateAdminAccess error', err);
       setLoading(false);
     }
   };
@@ -67,7 +82,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           ☰
         </button>
         <Link to="/" search={DEFAULT_CATALOG_SEARCH} className="font-extrabold text-lg">
-          <span style={{ color: 'var(--foreground)' }}>Cine</span><span style={{ color: 'var(--accent)' }}>Vault</span>
+          <span style={{ color: 'var(--foreground)' }}>DesiHot</span><span style={{ color: 'var(--accent)' }}>Vault</span>
           <span className="ml-2 text-[10px] uppercase tracking-wider" style={{ color: 'var(--muted-foreground)' }}>admin</span>
         </Link>
         <div className="w-8" />
@@ -77,7 +92,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         {/* Desktop sidebar */}
         <aside className="w-60 shrink-0 p-5 hidden md:flex flex-col" style={{ background: 'var(--card)', borderRight: '1px solid var(--border)' }}>
           <Link to="/" search={DEFAULT_CATALOG_SEARCH} className="font-extrabold text-lg mb-8">
-            <span style={{ color: 'var(--foreground)' }}>Cine</span><span style={{ color: 'var(--accent)' }}>Vault</span>
+            <span style={{ color: 'var(--foreground)' }}>DesiHot</span><span style={{ color: 'var(--accent)' }}>Vault</span>
             <span className="ml-2 text-[10px] uppercase tracking-wider" style={{ color: 'var(--muted-foreground)' }}>admin</span>
           </Link>
           <nav className="space-y-1 text-sm flex-1">
@@ -126,7 +141,7 @@ function MobileSidebar({ open, onClose, items, path }: { open: boolean; onClose:
       <div className={`absolute left-0 top-0 bottom-0 w-64 p-5 transform ${open ? 'translate-x-0' : '-translate-x-full'} transition-transform`} style={{ background: 'var(--card)', borderRight: '1px solid var(--border)' }}>
         <div className="flex items-center justify-between mb-6">
           <Link to="/" search={DEFAULT_CATALOG_SEARCH} className="font-extrabold text-lg">
-            <span style={{ color: 'var(--foreground)' }}>Cine</span><span style={{ color: 'var(--accent)' }}>Vault</span>
+            <span style={{ color: 'var(--foreground)' }}>DesiHot</span><span style={{ color: 'var(--accent)' }}>Vault</span>
             <span className="ml-2 text-[10px] uppercase tracking-wider" style={{ color: 'var(--muted-foreground)' }}>admin</span>
           </Link>
           <button onClick={onClose} className="text-[#64748B]">✕</button>

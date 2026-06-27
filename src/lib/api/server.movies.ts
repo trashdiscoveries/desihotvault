@@ -53,6 +53,10 @@ export const fetchMoviesPaginated = createServerFn({ method: "POST" })
         query = query.eq("platform", "Rabbit Movies");
       } else if (filter === "PrimeShots") {
         query = query.eq("platform", "PrimeShots");
+      } else if (filter === "JAV") {
+        query = query.eq("platform", "JAV");
+      } else if (filter === "English") {
+        query = query.eq("language", "English");
       } else if (filter === "Series") {
         query = query.eq("type", "series");
       }
@@ -110,7 +114,7 @@ export const getFilterCounts = createServerFn({ method: "POST" })
   .validator(z.object({}))
   .handler(async () => {
     try {
-      const [allRes, k4Res, fhdRes, ulluRes, kookuRes, vooviRes, primeplayRes, neonxRes, huntersRes, rabbitMoviesRes, primeShotsRes, seriesRes] = await Promise.all([
+      const [allRes, k4Res, fhdRes, ulluRes, kookuRes, vooviRes, primeplayRes, neonxRes, huntersRes, rabbitMoviesRes, primeShotsRes, javRes, englishRes, seriesRes] = await Promise.all([
         adminClient.from("adult_series").select("*", { count: "exact", head: true }),
         adminClient.from("adult_series").select("*", { count: "exact", head: true }).ilike("quality", "4k"),
         adminClient.from("adult_series").select("*", { count: "exact", head: true }).eq("quality", "FHD"),
@@ -122,6 +126,8 @@ export const getFilterCounts = createServerFn({ method: "POST" })
         adminClient.from("adult_series").select("*", { count: "exact", head: true }).eq("platform", "Hunters"),
         adminClient.from("adult_series").select("*", { count: "exact", head: true }).eq("platform", "Rabbit Movies"),
         adminClient.from("adult_series").select("*", { count: "exact", head: true }).eq("platform", "PrimeShots"),
+        adminClient.from("adult_series").select("*", { count: "exact", head: true }).eq("platform", "JAV"),
+        adminClient.from("adult_series").select("*", { count: "exact", head: true }).eq("language", "English"),
         adminClient.from("adult_series").select("*", { count: "exact", head: true }).eq("type", "series"),
       ]);
 
@@ -138,6 +144,8 @@ export const getFilterCounts = createServerFn({ method: "POST" })
         hunters: huntersRes.count || 0,
         "rabbit movies": rabbitMoviesRes.count || 0,
         primeshots: primeShotsRes.count || 0,
+        jav: javRes.count || 0,
+        english: englishRes.count || 0,
         series: seriesRes.count || 0,
       };
     } catch (err) {
@@ -266,7 +274,7 @@ export const fetchMovies = createServerFn({ method: "POST" })
   });
 
 export const fetchMovieById = createServerFn({ method: "POST" })
-  .validator(z.object({ id: z.string().min(1) }))
+  .validator(z.object({ id: z.union([z.string().min(1), z.number().int()]) }))
   .handler(async ({ data }) => {
     try {
       const { data: row } = await adminClient.from("adult_series").select("*").eq("id", data.id).maybeSingle();
@@ -349,6 +357,33 @@ export const fetchTrendingOrTopRated = createServerFn({ method: "POST" })
         anime: 0,
         series: 0,
       };
+    }
+  });
+
+export const getAvailableFilters = createServerFn({ method: "POST" })
+  .validator(z.object({}))
+  .handler(async () => {
+    try {
+      const { data } = await adminClient.from("adult_series").select("genre,year");
+      const genreSet = new Set();
+      const yearSet = new Set();
+      if (data && Array.isArray(data)) {
+        for (const row of data) {
+          if (row && row.genre && typeof row.genre === "string") {
+            const parts = row.genre.split(",").map((s) => s.trim()).filter(Boolean);
+            for (const p of parts) genreSet.add(p);
+          }
+          if (row && row.year != null && !Number.isNaN(Number(row.year))) {
+            yearSet.add(Number(row.year));
+          }
+        }
+      }
+      const genres = Array.from(genreSet).sort((a, b) => a.localeCompare(b));
+      const years = Array.from(yearSet).sort((a, b) => b - a);
+      return { genres, years };
+    } catch (err) {
+      console.error("getAvailableFilters error", err);
+      return { genres: [], years: [] };
     }
   });
 

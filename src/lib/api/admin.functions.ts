@@ -55,13 +55,14 @@ const moviePayloadSchema = z.object({
 });
 
 const addMovieInput = accessTokenSchema.extend({ movie: moviePayloadSchema });
+const idOrNumber = z.union([z.string().min(1), z.number().int()]);
 const editMovieInput = accessTokenSchema.extend({
-  id: z.string().min(1),
+  id: idOrNumber,
   patch: moviePayloadSchema.partial(),
 });
-const deleteMovieInput = accessTokenSchema.extend({ id: z.string().min(1) });
+const deleteMovieInput = accessTokenSchema.extend({ id: idOrNumber });
 const toggleFieldInput = accessTokenSchema.extend({
-  id: z.string().min(1),
+  id: idOrNumber,
   value: z.boolean(),
 });
 
